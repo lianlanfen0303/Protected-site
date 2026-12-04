@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STPM Geografi Semester 1 (942/1) — Portal Ulangkaji Interaktif Luar Talian</title>
+<style>
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #eef3f9;
+  --border: #d8e2ee;
+  --text: #162235;
+  --text-muted: #516278;
+  --primary: #0f62fe;
+  --primary-soft: #e6f0ff;
+  --primary-dark: #0043ce;
+  --accent: #0d9488;
+  --accent-soft: #e6faf7;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --purple: #7c3aed;
+  --purple-soft: #f3e8ff;
+  --shadow: 0 6px 24px rgba(15, 34, 58, 0.07);
+  --radius: 14px;
+  --sidebar-w: 290px;
+}
+
+[data-theme="dark"] {
+  --bg: #0c1320;
+  --surface: #131d2f;
+  --surface-alt: #1b2840;
+  --border: #283854;
+  --text: #e8eff9;
+  --text-muted: #98abc4;
+  --primary: #4d90ff;
+  --primary-soft: rgba(77, 144, 255, 0.16);
+  --primary-dark: #78abff;
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.15);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.15);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.15);
+  --purple: #a78bfa;
+  --purple-soft: rgba(167, 139, 250, 0.16);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15.5px;
+  min-height: 100vh;
+}
+
+/* Layout */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-header {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.progress-widget {
+  margin-top: 14px;
+  background: var(--surface-alt);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 24px;
+}
+
+.nav-group-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 700;
+  padding: 10px 10px 6px;
+}
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+  margin-bottom: 2px;
+}
+
+.nav-btn:hover { background: var(--surface-alt); }
+.nav-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.nav-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.nav-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.nav-btn.active .nav-badge {
+  background: var(--primary);
+  color: #fff;
+}
+
+.sidebar-footer {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Main Area */
+.main-wrap {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 7px 11px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.search-box {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 9px 36px 9px 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  display: none;
+  padding: 2px 6px;
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-offline {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.content {
+  padding: 26px 28px 60px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.view-section { display: none; }
+.view-section.active { display: block; animation: fadeIn 0.22s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero / Header cards */
+.hero-banner {
+  background: linear-gradient(135deg, #0b3b8c 0%, #0f62fe 52%, #0d9488 100%);
+  color: #fff;
+  padding: 26px 28px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.hero-banner p {
+  font-size: 14.5px;
+  opacity: 0.93;
+  max-width: 760px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.stat-chip .num { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.stat-chip .lbl { font-size: 11.5px; opacity: 0.9; }
+
+/* Theme selector pills inside Notes */
+.theme-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.theme-pill {
+  padding: 8px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.theme-pill:hover { border-color: var(--primary); }
+.theme-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Cards & Accordions */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-header-flex {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.subtopic-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 34, 58, 0.04);
+}
+
+.subtopic-head {
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  background: var(--surface);
+  user-select: none;
+}
+
+.subtopic-head:hover { background: var(--surface-alt); }
+
+.subtopic-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.done-check {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.subtopic-code {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.subtopic-title {
+  font-weight: 700;
+  font-size: 15.5px;
+}
+
+.subtopic-body {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border);
+  display: none;
+}
+
+.subtopic-card.open .subtopic-body { display: block; padding-top: 16px; }
+.subtopic-card.open .chevron { transform: rotate(180deg); }
+.chevron { transition: transform 0.2s; color: var(--text-muted); font-size: 13px; }
+
+.hp-box {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+  padding: 10px 14px;
+  border-radius: 0 9px 9px 0;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+
+.hp-box strong { color: var(--primary); }
+
+.note-h4 {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin: 14px 0 6px;
+  color: var(--primary-dark);
+}
+
+.note-list {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.note-list li { margin-bottom: 5px; }
+
+.callout {
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-size: 13.8px;
+}
+
+.callout-tip { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+.callout-warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+.callout-danger { background: var(--danger-soft); border-left: 4px solid var(--danger); }
+.callout-formula {
+  background: var(--purple-soft);
+  border-left: 4px solid var(--purple);
+  font-family: "Courier New", Consolas, monospace;
+}
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; margin: 12px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  color: var(--text);
+}
+tr:nth-child(even) td { background: rgba(127, 145, 173, 0.04); }
+
+/* Interactive SVG Panels */
+.svg-lab-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.svg-stage {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  display: block;
+  margin: 0 auto;
+}
+
+.svg-info-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.svg-info-panel h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.svg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-dark); color: #fff; }
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+.svg-click {
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s, filter 0.15s;
+}
+.svg-click:hover {
+  filter: drop-shadow(0 0 6px rgba(15, 98, 254, 0.55));
+  opacity: 0.92;
+}
+
+/* Flashcards */
+.flashcard-wrap {
+  perspective: 1100px;
+  max-width: 640px;
+  margin: 18px auto;
+}
+
+.flashcard {
+  width: 100%;
+  min-height: 270px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+  cursor: pointer;
+}
+
+.flashcard.flipped { transform: rotateY(180deg); }
+
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.fc-front {
+  background: var(--surface);
+}
+
+.fc-back {
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+  transform: rotateY(180deg);
+}
+
+.fc-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+.fc-term { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+.fc-hint { font-size: 12.5px; color: var(--text-muted); margin-top: 14px; }
+.fc-def { font-size: 15.5px; line-height: 1.6; max-width: 540px; }
+
+.fc-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* Quiz & Exam Practice */
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 15px;
+  margin-bottom: 9px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.quiz-option.correct { background: var(--success-soft); border-color: var(--success); color: var(--text); font-weight: 700; }
+.quiz-option.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--text); }
+
+.practice-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  margin: 10px 0;
+  resize: vertical;
+}
+
+.scheme-box {
+  display: none;
+  background: var(--success-soft);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+.scheme-box.show { display: block; }
+
+/* Anatomy Highlighter for Answering Techniques */
+.hl-isi { background: rgba(15, 98, 254, 0.18); border-bottom: 2px solid var(--primary); padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+.hl-hurai { background: rgba(13, 148, 136, 0.18); border-bottom: 2px solid var(--accent); padding: 1px 4px; border-radius: 4px; }
+.hl-contoh { background: rgba(217, 119, 6, 0.22); border-bottom: 2px solid var(--warn); padding: 1px 4px; border-radius: 4px; }
+.hl-off .hl-isi, .hl-off .hl-hurai, .hl-off .hl-contoh { background: transparent; border-bottom: none; font-weight: inherit; padding: 0; }
+
+/* Calculators */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.form-group { margin-bottom: 11px; }
+.form-group label {
+  display: block;
+  font-size: 12.8px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+.form-group input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 14.5px;
+}
+
+.calc-result {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+  font-size: 13.8px;
+}
+
+.calc-steps {
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 12.8px;
+  margin-top: 8px;
+  white-space: pre-wrap;
+  background: var(--surface);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+}
+
+/* Search Results Modal/Panel */
+.search-results-bar {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.search-results-bar.show { display: block; }
+.search-hit {
+  padding: 9px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+.search-hit:hover { background: var(--surface-alt); }
+.search-hit:last-child { border-bottom: none; }
+mark { background: #fde047; color: #111; padding: 0 2px; border-radius: 3px; }
+
+.overlay-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 40;
+}
+.overlay-backdrop.show { display: block; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-wrap { margin-left: 0; }
+  .menu-toggle { display: inline-flex; }
+  .svg-lab-grid { grid-template-columns: 1fr; }
+  .content { padding: 18px 16px 50px; }
+  .topbar { padding: 10px 14px; }
+  .pill-offline { display: none; }
+}
+
+@media print {
+  .sidebar, .topbar, .theme-tabs, .svg-controls, .fc-controls, .btn, .done-check { display: none !important; }
+  .main-wrap { margin-left: 0 !important; }
+  .subtopic-body { display: block !important; }
+  .card, .subtopic-card { box-shadow: none !important; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-row">
+        <div class="brand-icon">G1</div>
+        <div>
+          <div class="brand-title">STPM Geografi S1</div>
+          <div class="brand-sub">Kod 942/1 • Sukatan 2026/2027</div>
+        </div>
+      </div>
+      <div class="progress-widget">
+        <div class="progress-top">
+          <span>Kemajuan Ulangkaji</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:5px;" id="progressDetail">0 / 22 subtopik selesai</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">Modul Utama</div>
+      <button class="nav-btn active" data-view="notes" onclick="switchView('notes')">
+        <span class="nav-btn-left">📘 Nota Penuh 5 Tema</span>
+        <span class="nav-badge" id="notesBadge">22</span>
+      </button>
+      <button class="nav-btn" data-view="diagrams" onclick="switchView('diagrams')">
+        <span class="nav-btn-left">🗺️ Rajah SVG Interaktif</span>
+        <span class="nav-badge">5</span>
+      </button>
+      <button class="nav-btn" data-view="flashcards" onclick="switchView('flashcards')">
+        <span class="nav-btn-left">🗂️ Kad Imbas Istilah</span>
+        <span class="nav-badge" id="fcBadge">0/26</span>
+      </button>
+      <button class="nav-btn" data-view="exam" onclick="switchView('exam')">
+        <span class="nav-btn-left">🎯 Format &amp; Teknik 2027</span>
+        <span class="nav-badge">942/1</span>
+      </button>
+      <button class="nav-btn" data-view="practice" onclick="switchView('practice')">
+        <span class="nav-btn-left">✍️ Kuiz &amp; Skema Percubaan</span>
+        <span class="nav-badge">MCQ+Esei</span>
+      </button>
+      <button class="nav-btn" data-view="calc" onclick="switchView('calc')">
+        <span class="nav-btn-left">🧮 Kalkulator Kemahiran</span>
+        <span class="nav-badge">4</span>
+      </button>
+
+      <div class="nav-group-label">Pintas Pantas Tema</div>
+      <button class="nav-btn" onclick="jumpToTheme('tema1')"><span class="nav-btn-left">🌍 Tema 1: Sistem Bumi</span></button>
+      <button class="nav-btn" onclick="jumpToTheme('tema2')"><span class="nav-btn-left">🌪️ Tema 2: Sistem Atmosfera</span></button>
+      <button class="nav-btn" onclick="jumpToTheme('tema3')"><span class="nav-btn-left">🌿 Tema 3: Sistem Ekologi</span></button>
+      <button class="nav-btn" onclick="jumpToTheme('tema4')"><span class="nav-btn-left">👥 Tema 4: Penduduk</span></button>
+      <button class="nav-btn" onclick="jumpToTheme('tema5')"><span class="nav-btn-left">✈️ Tema 5: Migrasi</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="icon-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙 Gelap</button>
+      <button class="icon-btn" onclick="window.print()">🖨️ Cetak</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar(true)" aria-label="Menu">☰</button>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearch" placeholder="Cari nota, istilah, formula (cth: koriolis, geopolitik, monsun, ln)..." oninput="handleSearch(this.value)">
+        <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill-offline">● 100% Luar Talian (Offline)</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Live Search Results -->
+      <div class="search-results-bar" id="searchResultsBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong id="searchCount">Hasil Carian</strong>
+          <button class="btn btn-sm" onclick="clearSearch()">Tutup</button>
+        </div>
+        <div id="searchResultsList"></div>
+      </div>
+
+      <!-- ==================== VIEW 1: NOTA PENUH ==================== -->
+      <section id="view-notes" class="view-section active">
+        <div class="hero-banner">
+          <h1>Nota Penuh STPM Geografi Semester 1 (942/1)</h1>
+          <p>Disusun mengikut Sukatan Pelajaran STPM Yang Dimurnikan (2026/2027) merangkumi Alam Sekitar Fizikal (Tema 1–3) dan Alam Sekitar Manusia (Tema 4–5). Tandakan kotak semak di setiap subtopik untuk merekod kemajuan ulangkaji anda secara automatik.</p>
+          <div class="hero-stats">
+            <div class="stat-chip"><div class="num">5 Tema</div><div class="lbl">ASF (3) &amp; ASM (2)</div></div>
+            <div class="stat-chip"><div class="num">2 Jam 15 Min</div><div class="lbl">4 Struktur + 2 Esei</div></div>
+            <div class="stat-chip"><div class="num" id="heroMastered">0 / 26</div><div class="lbl">Istilah Dihafal</div></div>
+            <div class="stat-chip"><div class="num" id="heroBestQuiz">-</div><div class="lbl">Skor Terbaik Kuiz</div></div>
+          </div>
+        </div>
+
+        <div class="theme-tabs" id="themeTabs">
+          <button class="theme-pill active" data-theme-tab="all" onclick="filterTheme('all')">Semua Tema</button>
+          <button class="theme-pill" data-theme-tab="tema1" onclick="filterTheme('tema1')">1. Sistem Bumi</button>
+          <button class="theme-pill" data-theme-tab="tema2" onclick="filterTheme('tema2')">2. Sistem Atmosfera</button>
+          <button class="theme-pill" data-theme-tab="tema3" onclick="filterTheme('tema3')">3. Sistem Ekologi</button>
+          <button class="theme-pill" data-theme-tab="tema4" onclick="filterTheme('tema4')">4. Penduduk</button>
+          <button class="theme-pill" data-theme-tab="tema5" onclick="filterTheme('tema5')">5. Migrasi</button>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="toggleAllSubtopics(true)">Buka Semua Subtopik</button>
+          <button class="btn btn-sm" onclick="toggleAllSubtopics(false)">Tutup Semua Subtopik</button>
+          <button class="btn btn-sm" onclick="resetProgress()">Set Semula Kemajuan</button>
+        </div>
+
+        <div id="notesContainer"></div>
+      </section>
+
+      <!-- ==================== VIEW 2: RAJAH SVG INTERAKTIF ==================== -->
+      <section id="view-diagrams" class="view-section">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2>🗺️ Makmal Rajah SVG Interaktif (Luar Talian)</h2>
+              <p style="color:var(--text-muted); font-size:14px;">Klik mana-mana bahagian berwarna, anak panah, atau label pada rajah untuk memaparkan huraian berorientasikan skema STPM.</p>
+            </div>
+          </div>
+          <div class="svg-controls" id="diagramSwitcher">
+            <button class="btn btn-primary" onclick="selectDiagram('earth', this)">1. Putaran, Koriolis &amp; Musim</button>
+            <button class="btn" onclick="selectDiagram('monsoon', this)">2. Angin Monsun Asia–Malaysia</button>
+            <button class="btn" onclick="selectDiagram('ecology', this)">3. Piramid Tenaga &amp; Trofik</button>
+            <button class="btn" onclick="selectDiagram('pyramid', this)">4. Piramid Penduduk (3 Jenis)</button>
+            <button class="btn" onclick="selectDiagram('migration', this)">5. Pola Aliran Migrasi Malaysia</button>
+          </div>
+          <div id="diagramWorkspace"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: KAD IMBAS ==================== -->
+      <section id="view-flashcards" class="view-section">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2>🗂️ Kad Imbas Istilah &amp; Konsep Penting (942/1)</h2>
+              <p style="color:var(--text-muted); font-size:14px;">Klik kad untuk memusingkan definisi rasmi sukatan. Tandakan "Sudah Hafal" untuk menjejak penguasaan istilah peperiksaan.</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="fcFilterBtns">
+              <button class="btn btn-sm btn-primary" onclick="filterFlashcards('all', this)">Semua</button>
+              <button class="btn btn-sm" onclick="filterFlashcards('Sistem Bumi', this)">Sistem Bumi</button>
+              <button class="btn btn-sm" onclick="filterFlashcards('Atmosfera', this)">Atmosfera</button>
+              <button class="btn btn-sm" onclick="filterFlashcards('Ekologi', this)">Ekologi</button>
+              <button class="btn btn-sm" onclick="filterFlashcards('Penduduk', this)">Penduduk</button>
+              <button class="btn btn-sm" onclick="filterFlashcards('Migrasi', this)">Migrasi</button>
+            </div>
+          </div>
+
+          <div class="flashcard-wrap">
+            <div class="flashcard" id="flashcardEl" onclick="flipCard()">
+              <div class="fc-face fc-front">
+                <span class="fc-tag" id="fcThemeTag">Tema</span>
+                <div class="fc-term" id="fcTerm">Istilah</div>
+                <div class="fc-hint">👆 Klik kad ini untuk melihat definisi &amp; kata kunci skema</div>
+              </div>
+              <div class="fc-face fc-back">
+                <span class="fc-tag" id="fcThemeTagBack">Definisi Rasmi</span>
+                <div class="fc-def" id="fcDef">Definisi</div>
+                <div class="fc-hint" id="fcStatusHint"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-controls">
+            <button class="btn" onclick="prevCard()">⬅️ Sebelum</button>
+            <span id="fcCounter" style="font-weight:700; min-width:80px; text-align:center;">1 / 26</span>
+            <button class="btn" onclick="nextCard()">Seterusnya ➡️</button>
+            <button class="btn btn-accent" id="btnMarkKnown" onclick="toggleCardKnown()">✓ Tanda Sudah Hafal</button>
+            <button class="btn" onclick="shuffleCards()">🔀 Kocok</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: FORMAT & TEKNIK MENJAWAB ==================== -->
+      <section id="view-exam" class="view-section">
+        <div class="card">
+          <h2>🎯 Format Kertas STPM Geografi Semester 1 2027 (942/1)</h2>
+          <p style="color:var(--text-muted); margin-bottom:14px;">Berdasarkan Sukatan Pelajaran STPM Yang Dimurnikan (Terbaharu). Masa keseluruhan: <strong>2 Jam 15 Minit (135 Minit)</strong>.</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Bahagian</th><th>No. Soalan</th><th>Bentuk</th><th>Tema Terlibat</th><th>Arahan / Pilihan</th><th>Cadangan Masa</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="4"><strong>Bahagian A</strong><br>(ASF &amp; ASM)<br><em>40 Markah</em></td><td>Soalan 1</td><td>Struktur</td><td>Sistem Bumi / Sistem Atmosfera</td><td><strong>WAJIB</strong></td><td rowspan="4"><strong>50 Minit</strong><br>(~12.5 min / soalan)</td></tr>
+                <tr><td>Soalan 2</td><td>Struktur</td><td>Sistem Atmosfera / Sistem Ekologi</td><td><strong>WAJIB</strong></td></tr>
+                <tr><td>Soalan 3</td><td>Struktur</td><td>Penduduk</td><td><strong>WAJIB</strong></td></tr>
+                <tr><td>Soalan 4</td><td>Struktur</td><td>Migrasi</td><td><strong>WAJIB</strong></td></tr>
+                <tr><td rowspan="2"><strong>Bahagian B</strong><br>(ASF)</td><td>Soalan 5</td><td>Esei</td><td>Sistem Bumi / Sistem Atmosfera</td><td rowspan="2"><strong>PILIH 1 SAHAJA</strong></td><td rowspan="2"><strong>40 Minit</strong></td></tr>
+                <tr><td>Soalan 6</td><td>Esei</td><td>Sistem Atmosfera / Sistem Ekologi</td></tr>
+                <tr><td rowspan="2"><strong>Bahagian C</strong><br>(ASM)</td><td>Soalan 7</td><td>Esei</td><td>Penduduk</td><td rowspan="2"><strong>PILIH 1 SAHAJA</strong></td><td rowspan="2"><strong>40 Minit</strong></td></tr>
+                <tr><td>Soalan 8</td><td>Esei</td><td>Migrasi</td></tr>
+                <tr><td colspan="4"><strong>JUMLAH SOALAN DIJAWAB: 6 SOALAN (4 Struktur + 2 Esei)</strong></td><td><strong>Semakan Akhir</strong></td><td><strong>5 Minit</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="note-h4">Panduan Peruntukan Masa Mengikut Wajaran Markah</h4>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Markah Soalan</th><th>2m / 3m</th><th>4m</th><th>6m</th><th>8m / 10m</th><th>12m / 13m</th><th>Semakan</th></tr></thead>
+              <tbody><tr><td><strong>Masa Disyorkan</strong></td><td>2 minit</td><td>4–5 minit</td><td>5–6 minit</td><td>13–15 minit</td><td>15–20 minit</td><td>5 minit</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>⚡ 5 Peraturan Emas Menjawab (Skema MPM)</h2>
+          <div class="callout callout-tip"><strong>1. Asingkan Ayat Isi dan Ayat Huraian:</strong> Semua jawapan (Struktur &amp; Esei) mestilah dalam bentuk ayat lengkap/ringkas yang memisahkan <strong>Ayat Isi (Fakta = 1 markah)</strong> dengan <strong>Ayat Huraian + Contoh (1 hingga 2 markah)</strong>.</div>
+          <div class="callout callout-danger"><strong>2. JANGAN Tulis Melebihi Garisan Jawapan Struktur:</strong> Ruang bergaris dalam Bahagian A adalah had rasmi. Jika calon menulis melampaui garisan yang disediakan, pemeriksa MPM berhak tidak memeriksa bahagian yang terkeluar. Tulis padat, tepat, dan menyentuh kata kunci.</div>
+          <div class="callout callout-warn"><strong>3. Format Wajib Esei (Bahagian B &amp; C):</strong> Mesti ditulis dalam bentuk <strong>PERENGGAN (1 isi = 1 perenggan)</strong>. <strong>DILARANG</strong> menulis dalam bentuk <em>point form</em> / bernombor. <strong>TIDAK PERLU PENDAHULUAN</strong> (0 markah — membazir masa).</div>
+          <div class="callout callout-tip"><strong>4. Pemarkahan Skema Biasa:</strong> Lazimnya 1 markah untuk fakta/isi dan 1 markah (atau 2 markah bagi esei) untuk huraian proses/impak dan contoh yang tepat. Bagi soalan 12 markah, sasarkan <strong>6 isi × 2 markah</strong>.</div>
+          <div class="callout callout-formula"><strong>5. Syarat Memperoleh Markah Kesimpulan Esei (1 Markah):</strong>
+• Calon membincangkan sekurang-kurangnya <strong>6 isi</strong>.
+• Sekurang-kurangnya <strong>4 isi adalah betul</strong> (mendapat 2m bagi setiap isi).
+• <strong>TIDAK</strong> menyenaraikan semula isi-isi yang telah ditulis dalam kesimpulan.
+• Kesimpulan yang baik mesti menyelitkan <strong>nilai murni, pendapat rasional, dan cadangan penambahbaikan</strong>.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2>🔬 Bedah Anatomi Jawapan Cemerlang (Interaktif)</h2>
+              <p style="color:var(--text-muted); font-size:13.8px;">Klik butang di bawah untuk menyalakan/memadamkan kod warna: <span class="hl-isi">Ayat Isi (1m)</span>, <span class="hl-hurai">Ayat Huraian (1m)</span>, dan <span class="hl-contoh">Contoh Spesifik</span>.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="toggleAnatomyHL()" id="btnToggleHL">Matikan Sorotan Warna</button>
+          </div>
+
+          <div id="anatomyBox">
+            <h4 class="note-h4">Contoh 1 (Struktur — Kesan Putaran Bumi):</h4>
+            <p style="margin-bottom:12px;">
+              <span class="hl-isi">Putaran bumi di atas paksinya menyebabkan berlakunya pembiasan angin lazim melalui kesan Daya Koriolis.</span>
+              <span class="hl-hurai">Daya koriolis yang terhasil daripada putaran bumi dari barat ke timur akan membiaskan tiupan angin lazim ke sebelah kanan arah tiupannya di Hemisfera Utara dan ke sebelah kiri di Hemisfera Selatan.</span>
+              <span class="hl-contoh">Contohnya, Angin Timuran yang bertiup dari kawasan tekanan tinggi subtropika ke Khatulistiwa terbias menjadi Angin Timuran Timur Laut di Hemisfera Utara.</span>
+            </p>
+
+            <h4 class="note-h4">Contoh 2 (Esei 1 Perenggan — Kesan Positif Kemasukan Migran kepada Negara Dituju):</h4>
+            <p style="margin-bottom:12px;">
+              <span class="hl-isi">Kemasukan migran asing dapat menampung kekurangan tenaga buruh dalam sektor ekonomi kritikal negara yang dituju.</span>
+              <span class="hl-hurai">Keadaan ini membolehkan operasi pengeluaran dan projek pembangunan infrastruktur berjalan lancar tanpa tergendala serta mengekalkan kos pengeluaran yang kompetitif sekaligus memacu pertumbuhan KDNK negara.</span>
+              <span class="hl-contoh">Sebagai contoh, di Malaysia kemasukan pekerja asing dari Indonesia, Bangladesh, dan Nepal membantu menampung kekurangan tenaga kerja dalam sektor perladangan kelapa sawit, pembinaan, dan pembuatan.</span>
+            </p>
+
+            <h4 class="note-h4">Contoh 3 (Kesimpulan Esei Yang Layak 1 Markah Penuh):</h4>
+            <p>
+              <span class="hl-hurai">Tuntasnya, pengurusan kemasukan migran yang sistematik dan telus amat penting bagi memastikan keseimbangan antara keperluan pertumbuhan ekonomi dengan kedaulatan serta keharmonian sosial negara.</span>
+              <span class="hl-isi">Oleh itu, kerajaan wajar memperkukuh kerjasama serantau, memperketat penguatkuasaan undang-undang imigresen, serta mempergiat automasi industri demi mengurangkan kebergantungan jangka panjang terhadap buruh asing secara beretika dan mampan.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: KUIZ & LATIHAN SKEMA ==================== -->
+      <section id="view-practice" class="view-section">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2>✍️ Kuiz Pantas &amp; Latihan Percubaan 942/1</h2>
+              <p style="color:var(--text-muted); font-size:14px;">Uji kefahaman dengan 15 soalan kuiz objektif dan 6 soalan struktur/esei berpandukan set percubaan 2026/2027.</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" id="tabQuizBtn" onclick="switchPracticeTab('mcq')">Kuiz Objektif (15 Soalan)</button>
+              <button class="btn" id="tabSchemeBtn" onclick="switchPracticeTab('scheme')">Latihan Struktur &amp; Esei (Skema MPM)</button>
+            </div>
+          </div>
+
+          <!-- MCQ TAB -->
+          <div id="practiceMcq">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+              <span id="quizProgressText" style="font-weight:700;">Soalan 1 / 15</span>
+              <span id="quizScoreText" class="nav-badge" style="font-size:13px; padding:4px 10px;">Skor: 0</span>
+            </div>
+            <div id="quizCardArea"></div>
+          </div>
+
+          <!-- SCHEME PRACTICE TAB -->
+          <div id="practiceScheme" style="display:none;">
+            <div id="schemeQuestionsContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: KALKULATOR KEMAHIRAN GEOGRAFI ==================== -->
+      <section id="view-calc" class="view-section">
+        <div class="card">
+          <h2>🧮 Kalkulator Interaktif Kemahiran Geografi (Subtopik 4.2, 4.4 &amp; 5.5)</h2>
+          <p style="color:var(--text-muted); margin-bottom:16px;">Masukkan data demografi untuk mengira keputusan beserta <strong>jalan kerja penuh langkah demi langkah</strong> mengikut piawaian skema STPM.</p>
+
+          <div class="calc-grid">
+            <!-- Calc 1: Logaritma Semula Jadi -->
+            <div class="card" style="margin-bottom:0;">
+              <h3 style="font-size:16px; margin-bottom:6px; color:var(--primary);">1. Kadar Pertumbuhan Tahunan (Formula Rasmi)</h3>
+              <div class="callout callout-formula" style="margin:8px 0 12px; font-size:13px;">r = (1 / n) × ln(Pn / Po) × 100</div>
+              <div class="form-group"><label>Penduduk Tahun Asas (Po)</label><input type="number" id="c1_po" value="32447000" step="any"></div>
+              <div class="form-group"><label>Penduduk Tahun Semasa (Pn)</label><input type="number" id="c1_pn" value="34100000" step="any"></div>
+              <div class="form-group"><label>Bilangan Tahun (n = Tahun Semasa − Tahun Asas)</label><input type="number" id="c1_n" value="4" step="any"></div>
+              <button class="btn btn-primary" onclick="calcGrowthLog()">Kira Kadar Pertumbuhan (r)</button>
+              <div class="calc-result" id="c1_out">Klik butang untuk melihat keputusan &amp; jalan kerja.</div>
+            </div>
+
+            <!-- Calc 2: Pertumbuhan Semula Jadi & Migrasi Bersih -->
+            <div class="card" style="margin-bottom:0;">
+              <h3 style="font-size:16px; margin-bottom:6px; color:var(--primary);">2. Pertumbuhan Semula Jadi &amp; Penduduk Bersih</h3>
+              <div class="callout callout-formula" style="margin:8px 0 12px; font-size:12.5px;">PSJ = (L − M) | PP = (L − M) + (Im − Em)</div>
+              <div class="form-group"><label>Jumlah Kelahiran (L)</label><input type="number" id="c2_b" value="455000"></div>
+              <div class="form-group"><label>Jumlah Kematian (M)</label><input type="number" id="c2_d" value="196000"></div>
+              <div class="form-group"><label>Imigrasi Masuk (Im) &amp; Emigrasi Keluar (Em)</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="number" id="c2_im" value="85000" placeholder="Masuk">
+                  <input type="number" id="c2_em" value="35000" placeholder="Keluar">
+                </div>
+              </div>
+              <div class="form-group"><label>Jumlah Penduduk Pertengahan Tahun</label><input type="number" id="c2_pop" value="34100000"></div>
+              <button class="btn btn-primary" onclick="calcNaturalGrowth()">Kira Kadar Demografi</button>
+              <div class="calc-result" id="c2_out">Klik butang untuk melihat KKK, KKtK, KMB &amp; PSJ.</div>
+            </div>
+
+            <!-- Calc 3: Kepadatan Penduduk -->
+            <div class="card" style="margin-bottom:0;">
+              <h3 style="font-size:16px; margin-bottom:6px; color:var(--primary);">3. Kepadatan Penduduk &amp; Pola Taburan</h3>
+              <div class="callout callout-formula" style="margin:8px 0 12px; font-size:13px;">Kepadatan = Jumlah Penduduk / Luas Kawasan (km²)</div>
+              <div class="form-group"><label>Nama Negeri / Kawasan</label><input type="text" id="c3_name" value="Selangor"></div>
+              <div class="form-group"><label>Jumlah Penduduk (orang)</label><input type="number" id="c3_pop" value="7360000"></div>
+              <div class="form-group"><label>Luas Kawasan (km²)</label><input type="number" id="c3_area" value="7931" step="any"></div>
+              <button class="btn btn-primary" onclick="calcDensity()">Kira Kepadatan</button>
+              <div class="calc-result" id="c3_out">Klik butang untuk pengiraan kepadatan &amp; kategori peta koroplet.</div>
+            </div>
+
+            <!-- Calc 4: Nisbah Tanggungan -->
+            <div class="card" style="margin-bottom:0;">
+              <h3 style="font-size:16px; margin-bottom:6px; color:var(--primary);">4. Nisbah Tanggungan &amp; Struktur Umur</h3>
+              <div class="callout callout-formula" style="margin:8px 0 12px; font-size:12.5px;">NT = [(Umur 0–14 + Umur 65+) / Umur 15–64] × 100</div>
+              <div class="form-group"><label>Penduduk Muda (0–14 tahun)</label><input type="number" id="c4_y" value="7580000"></div>
+              <div class="form-group"><label>Penduduk Dewasa / Produktif (15–64 tahun)</label><input type="number" id="c4_a" value="23870000"></div>
+              <div class="form-group"><label>Penduduk Tua (65 tahun ke atas)</label><input type="number" id="c4_o" value="2650000"></div>
+              <button class="btn btn-primary" onclick="calcDependency()">Kira Nisbah Tanggungan</button>
+              <div class="calc-result" id="c4_out">Klik butang untuk analisis beban tanggungan &amp; status penuaan.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ==================== DATA: NOTA PENUH 5 TEMA (23 SUBTOPIK) ==================== */
+const NOTES_DATA = [
+  // TEMA 1: SISTEM BUMI
+  {
+    id: "t1_1", theme: "tema1", themeName: "Tema 1: Sistem Bumi", code: "1.1",
+    title: "Konsep Sistem, Jenis Sistem & Kedudukan Bumi dalam Sistem Suria",
+    hp: "Mentakrifkan konsep sistem, membezakan jenis sistem (terbuka, tertutup, terpencil), dan menghuraikan kedudukan bumi dalam sistem suria serta sfera bumi.",
+    html: `
+      <h4 class="note-h4">1. Konsep &amp; Jenis Sistem</h4>
+      <p><strong>Sistem</strong> ialah satu set angkubah atau komponen yang saling berinteraksi, bertindak balas, dan bergantung antara satu sama lain melalui aliran input, proses, storan, dan output untuk mencapai keseimbangan dinamik.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Jenis Sistem</th><th>Aliran Tenaga</th><th>Aliran Jisim/Bahan</th><th>Contoh Geografi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sistem Terpencil</strong></td><td>Tiada</td><td>Tiada</td><td>Tiada di alam nyata (eksperimen makmal tertutup sepenuhnya).</td></tr>
+          <tr><td><strong>Sistem Tertutup</strong></td><td>Ada (masuk &amp; keluar)</td><td>Tiada pertukaran dengan luar</td><td><strong>Sistem Bumi secara keseluruhan</strong> (menerima tenaga suria &amp; membebaskan haba bumi; jisim air/mineral kekal dalam kitaran).</td></tr>
+          <tr><td><strong>Sistem Terbuka</strong></td><td>Ada</td><td>Ada</td><td>Lembangan saliran, ekosistem hutan hujan tropika, sistem atmosfera, dan sistem pantai.</td></tr>
+        </tbody>
+      </table></div>
+      <h4 class="note-h4">2. Empat Sfera Utama Bumi</h4>
+      <ul class="note-list">
+        <li><strong>Atmosfera:</strong> Lapisan gas/udara yang menyelimuti bumi (nitrogen 78%, oksigen 21%, gas nadir &amp; CO₂ 1%).</li>
+        <li><strong>Litosfera:</strong> Lapisan kerak bumi dan mantel atas yang pejal (batuan, tanah, benua, dasar lautan).</li>
+        <li><strong>Hidrosfera:</strong> Semua unsur air di bumi (lautan ~97%, glasier, air bawah tanah, sungai, tasik, wap air).</li>
+        <li><strong>Biosfera:</strong> Zon hidupan yang merangkumi flora, fauna, mikroorganisma, dan manusia yang saling berinteraksi dengan ketiga-tiga sfera di atas.</li>
+      </ul>`
+  },
+  {
+    id: "t1_2", theme: "tema1", themeName: "Tema 1: Sistem Bumi", code: "1.2",
+    title: "Tenaga Suria, Putaran Bumi & Peredaran Bumi serta Kesannya",
+    hp: "Menjelaskan peranan tenaga suria serta menghuraikan proses dan kesan putaran bumi di atas paksinya dan peredaran bumi mengelilingi matahari.",
+    html: `
+      <h4 class="note-h4">1. Putaran Bumi (24 Jam / Barat ke Timur / Paksi Condong 23.5°)</h4>
+      <ul class="note-list">
+        <li><strong>Kejadian Siang dan Malam:</strong> Bahagian bumi yang menghadap matahari mengalami siang manakala bahagian membelakangi matahari mengalami malam secara bergilir setiap 24 jam.</li>
+        <li><strong>Perbezaan Waktu Tempatan:</strong> Bumi berputar 360° dalam 24 jam = <strong>15° longitud bagi setiap 1 jam</strong> (atau 1° = 4 minit). Kawasan di timur mengalami waktu lebih awal berbanding barat.</li>
+        <li><strong>Pembiasan Angin Lazim &amp; Arus Lautan (Daya Koriolis):</strong> Putaran bumi menghasilkan Daya Koriolis yang membiaskan tiupan angin dan arus lautan ke <strong>kanan di Hemisfera Utara</strong> dan ke <strong>kiri di Hemisfera Selatan</strong> (Hukum Ferrel).</li>
+        <li><strong>Kejadian Pasang Surut Air Laut:</strong> Gabungan tarikan graviti bulan dan matahari bersama daya emparan putaran bumi menyebabkan air laut pasang dan surut dua kali sehari. <em>Air Pasang Perbani</em> berlaku ketika Bumi–Bulan–Matahari sebaris (bulan penuh/anak bulan); <em>Air Pasang Anak</em> berlaku apabila kedudukan bersudut tepat 90°.</li>
+      </ul>
+      <h4 class="note-h4">2. Peredaran Bumi Mengelilingi Matahari (365¼ Hari / Orbit Elips)</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Tarikh</th><th>Fenomena</th><th>Kedudukan Matahari Tegak</th><th>Kesan Musim &amp; Panjang Siang/Malam</th></tr></thead>
+        <tbody>
+          <tr><td><strong>21 Mac</strong></td><td>Ekuinoks Musim Bunga</td><td>Garisan Khatulistiwa (0°)</td><td>Siang = Malam (12 jam) di seluruh dunia; Musim Bunga (HU), Luruh (HS).</td></tr>
+          <tr><td><strong>21 Jun</strong></td><td>Solstis Musim Panas</td><td>Garisan Sartan (23.5°U)</td><td>Musim Panas di HU (siang lebih panjang; 24 jam siang di Kutub Utara); Musim Sejuk di HS.</td></tr>
+          <tr><td><strong>23 Sept</strong></td><td>Ekuinoks Musim Luruh</td><td>Garisan Khatulistiwa (0°)</td><td>Siang = Malam (12 jam) di seluruh dunia; Musim Luruh (HU), Bunga (HS).</td></tr>
+          <tr><td><strong>22 Dis</strong></td><td>Solstis Musim Sejuk</td><td>Garisan Jadi (23.5°S)</td><td>Musim Sejuk di HU; Musim Panas di HS (siang lebih panjang di HS; 24 jam siang di Kutub Selatan).</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout callout-tip"><strong>Perihelion vs Afelion:</strong> <strong>Perihelion</strong> (3 Jan) ialah kedudukan bumi paling dekat dengan matahari (~147 juta km); <strong>Afelion</strong> (4 Julai) ialah kedudukan bumi paling jauh (~152 juta km).</div>`
+  },
+  {
+    id: "t1_3", theme: "tema1", themeName: "Tema 1: Sistem Bumi", code: "1.3",
+    title: "Tenaga dalam Sistem Bumi (Endogenik & Eksogenik) dan Peranannya",
+    hp: "Membezakan sumber tenaga endogenik dan eksogenik serta menghuraikan peranan tenaga suria terhadap proses fizikal dan aktiviti manusia.",
+    html: `
+      <ul class="note-list">
+        <li><strong>Tenaga Endogenik (Dalaman Bumi):</strong> Berpunca daripada pereputan bahan radioaktif (uranium, torium) dan haba teras/mantel bumi. Menggerakkan arus perolakan magma, hanyutan benua, plat tektonik, gempa bumi, lipatan, gelinciran, dan aktiviti gunung berapi (membentuk kerak/muka bumi baharu).</li>
+        <li><strong>Tenaga Eksogenik (Luaran Bumi):</strong> Berpunca utama daripada <strong>tenaga suria (matahari)</strong>. Menggerakkan kitaran hidrologi (sejatan, pemeluwapan), tiupan angin, luluhawa, hakisan, pergerakan jisim, pengangkutan, pemendapan, dan proses fotosintesis tumbuhan.</li>
+      </ul>
+      <h4 class="note-h4">Kaitan Tenaga Suria &amp; Sistem Bumi dengan Aktiviti Manusia</h4>
+      <ul class="note-list">
+        <li><strong>Pertanian:</strong> Taburan bahangan suria dan musim menentukan jenis tanaman (padi, kelapa sawit sepanjang tahun di Tropika Lembap; gandum/epal bermusim di iklim sederhana).</li>
+        <li><strong>Tenaga Boleh Baharu:</strong> Penjanaan tenaga solar (ladang solar skala besar di Malaysia seperti LSS di Kedah/Terengganu) dan tenaga pasang surut/ombak.</li>
+        <li><strong>Pelancongan &amp; Perikanan:</strong> Perubahan 4 musim merangsang pelancongan (ski musim sejuk, bunga sakura musim bunga); fenomena pasang surut mempengaruhi jadual nelayan dan pelayaran kapal di pelabuhan.</li>
+      </ul>`
+  },
+
+  // TEMA 2: SISTEM ATMOSFERA
+  {
+    id: "t2_1", theme: "tema2", themeName: "Tema 2: Sistem Atmosfera", code: "2.1",
+    title: "Struktur, Kandungan Atmosfera & Imbangan Bahangan",
+    hp: "Menghuraikan lapisan dan kandungan atmosfera serta menjelaskan proses imbangan bahangan bumi (serapan, pantulan, serakan, albedo).",
+    html: `
+      <h4 class="note-h4">1. Lapisan Utama Atmosfera</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Lapisan</th><th>Ketinggian</th><th>Ciri Suhu &amp; Kepentingan Utama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Troposfera</strong></td><td>0 – 16 km</td><td>Suhu menurun mengikut ketinggian (Kadar Tukaran Sekitaran ~6.5°C / 1000 m). Zon semua fenomena cuaca (awan, hujan, ribut) dan mengandungi ~75% jisim udara serta wap air.</td></tr>
+          <tr><td><strong>Stratosfera</strong></td><td>16 – 50 km</td><td>Suhu meningkat mengikut ketinggian kerana <strong>Lapisan Ozon (O₃)</strong> menyerap sinaran Ultraungu (UV). Udara stabil, sesuai untuk laluan pesawat jet komersial.</td></tr>
+          <tr><td><strong>Mesosfera</strong></td><td>50 – 85 km</td><td>Lapisan paling sejuk (-90°C). Membakar dan memusnahkan meteor/tahi bintang sebelum jatuh ke permukaan bumi.</td></tr>
+          <tr><td><strong>Termosfera / Ionosfera</strong></td><td>85 – 600+ km</td><td>Suhu amat tinggi akibat serapan sinaran X &amp; gamma. Mengandungi ion bercas yang memantulkan gelombang radio dan menghasilkan fenomena Aurora.</td></tr>
+        </tbody>
+      </table></div>
+      <h4 class="note-h4">2. Imbangan Bahangan &amp; Albedo</h4>
+      <p><strong>Imbangan Bahangan</strong> ialah keseimbangan antara bahangan matahari gelombang pendek yang diterima oleh bumi dengan bahangan bumi gelombang panjang yang dibebaskan semula ke angkasa.</p>
+      <ul class="note-list">
+        <li><strong>Serapan:</strong> Gas rumah hijau (CO₂, wap air, metana), awan, dan permukaan bumi menyerap tenaga suria.</li>
+        <li><strong>Pantulan &amp; Albedo:</strong> <strong>Albedo</strong> ialah nisbah atau peratusan bahangan matahari yang dipantulkan semula oleh sesuatu permukaan. Permukaan cerah/salji/awan tebal mempunyai albedo tinggi (70–90%), manakala permukaan gelap seperti hutan hujan, lautan, dan jalan tar mempunyai albedo rendah (5–15%).</li>
+        <li><strong>Serakan:</strong> Zarah debu dan molekul gas menyerakkan cahaya (serakan Rayleigh menjadikan langit biru; serakan Mie menjadikan langit kelabu ketika jerebu).</li>
+      </ul>`
+  },
+  {
+    id: "t2_2", theme: "tema2", themeName: "Tema 2: Sistem Atmosfera", code: "2.2",
+    title: "Tekanan Udara, Edaran Umum Atmosfera, Angin Monsun & Angin Tempatan",
+    hp: "Menjelaskan perbezaan tekanan udara serta proses pembentukan angin wilayah (Monsun Timur Laut & Barat Daya) dan angin tempatan (bayu laut/darat, bayu gunung/lembah).",
+    html: `
+      <div class="callout callout-tip"><strong>Prinsip Asas Angin:</strong> Udara sentiasa bergerak dari kawasan <strong>Tekanan Udara Tinggi (suhu sejuk, udara mampat/menurun)</strong> ke kawasan <strong>Tekanan Udara Rendah (suhu panas, udara mengembang/naik)</strong>. Semakin curam cerun tekanan (garis isobar rapat), semakin kencang tiupan angin.</div>
+      <h4 class="note-h4">1. Proses Pembentukan Angin Monsun Timur Laut (November – Mac) — FOKUS PERCUBAAN!</h4>
+      <ul class="note-list">
+        <li><strong>Punca Tekanan:</strong> Pada musim sejuk di Hemisfera Utara (Nov–Mac), pedalaman Benua Asia (Siberia/Mongolia) menjadi amat sejuk lalu membentuk sel <strong>Tekanan Udara Tinggi</strong>. Serentak itu, Hemisfera Selatan (Australia) mengalami musim panas dan membentuk sel <strong>Tekanan Udara Rendah</strong>.</li>
+        <li><strong>Pergerakan &amp; Pembiasan:</strong> Angin bertiup keluar dari Tekanan Tinggi Asia Tengah menuju ke Tekanan Rendah Australia. Akibat <strong>Daya Koriolis</strong>, angin dibiaskan ke kanan di Hemisfera Utara lalu bertiup sebagai <strong>Angin Monsun Timur Laut</strong>.</li>
+        <li><strong>Pengaruh Laut China Selatan &amp; Impak:</strong> Angin ini merentasi Laut China Selatan yang luas dan menyerap kelembapan tinggi, lalu membawa <strong>hujan lebat dan risiko banjir monsun</strong> ke Pantai Timur Semenanjung Malaysia (Kelantan, Terengganu, Pahang), Pantai Timur Sabah, dan Sarawak.</li>
+      </ul>
+      <h4 class="note-h4">2. Angin Monsun Barat Daya (Mei – September)</h4>
+      <p>Terbentuk apabila Australia mengalami musim sejuk (Tekanan Tinggi) dan Benua Asia mengalami musim panas (Tekanan Rendah). Angin bertiup dari Australia, merentasi Khatulistiwa dan terbias ke kanan membentuk <strong>Monsun Barat Daya</strong>. Cuaca Malaysia umumnya lebih kering kerana sebahagian besar lembapan dihalang oleh Banjaran Barisan (Sumatera) dan Banjaran Titiwangsa.</p>
+      <h4 class="note-h4">3. Angin Tempatan</h4>
+      <ul class="note-list">
+        <li><strong>Bayu Laut (Siang):</strong> Daratan lebih cepat panas (Tekanan Rendah) berbanding laut yang lebih sejuk (Tekanan Tinggi) → angin bertiup dari laut ke darat.</li>
+        <li><strong>Bayu Darat (Malam):</strong> Daratan lebih cepat membebaskan haba/sejuk (Tekanan Tinggi) berbanding laut yang masih menyimpan haba (Tekanan Rendah) → angin bertiup dari darat ke laut (dimanfaatkan nelayan tradisional turun ke laut).</li>
+        <li><strong>Bayu Lembah (Siang) &amp; Bayu Gunung (Malam):</strong> Cerun puncak cepat panas pada siang hari (udara naik dari lembah = bayu lembah); pada malam hari puncak cepat sejuk lalu udara sejuk tumpat menuruni cerun ke lembah (bayu gunung / katabatik).</li>
+      </ul>`
+  },
+  {
+    id: "t2_3", theme: "tema2", themeName: "Tema 2: Sistem Atmosfera", code: "2.3",
+    title: "Kelembapan Udara, Pemeluwapan, Awan & Kerpasan",
+    hp: "Menjelaskan konsep kelembapan bandingan, proses pemeluwapan, pembentukan awan, serta membezakan hujan perolakan dan hujan bukit (orografik).",
+    html: `
+      <ul class="note-list">
+        <li><strong>Kelembapan Mutlak:</strong> Jumlah sebenar jisim wap air dalam satu unit isi padu udara (g/m³).</li>
+        <li><strong>Kelembapan Bandingan (%):</strong> Nisbah jumlah wap air sebenar berbanding jumlah maksimum wap air yang mampu ditampung udara pada suhu tertentu. Apabila mencapai <strong>100% (Takat Embun)</strong>, udara menjadi tepu dan proses <strong>pemeluwapan</strong> berlaku dengan bantuan <strong>nukleus pemeluwapan</strong> (habuk, garam laut, asap).</li>
+      </ul>
+      <h4 class="note-h4">Dua Jenis Hujan Utama di Malaysia</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Jenis Hujan</th><th>Mekanisme Pembentukan</th><th>Ciri &amp; Kawasan Contoh</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Hujan Perolakan</strong></td><td>Pemanasan suria intensif pada siang hari → sejatan tinggi → udara panas lembap naik secara perolakan → penyejukan adiabatik → pemeluwapan membentuk awan <strong>Kumulonimbus</strong> → turun hujan lebat.</td><td>Lebat, tempoh singkat, disertai kilat &amp; petir, lazim berlaku lewat petang (cth: Lembah Klang, Ipoh).</td></tr>
+          <tr><td><strong>Hujan Bukit (Orografik)</strong></td><td>Angin lembap dari laut dipaksa mendaki cerun banjaran gunung (cerun menghadap angin) → udara mengembang &amp; menyejuk → pemeluwapan &amp; hujan di cerun hadap angin; cerun lindungan hujan kekal kering.</td><td>Bukit Larut (Taiping, Perak — kawasan paling lembap di Malaysia); Kuala Pilah &amp; Jelebu sebagai kawasan lindungan hujan.</td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: "t2_4", theme: "tema2", themeName: "Tema 2: Sistem Atmosfera", code: "2.4",
+    title: "Fenomena Cuaca, Perubahan Iklim & Gangguan Atmosfera",
+    hp: "Menghuraikan punca dan kesan El Niño/La Niña, Pulau Haba Bandar, Jerebu, Hujan Asid, Penipisan Ozon, serta Pemanasan Global terhadap ASF dan ASM.",
+    html: `
+      <ul class="note-list">
+        <li><strong>El Niño &amp; La Niña (ENSO):</strong> <em>El Niño</em> ialah pemanasan luar biasa suhu permukaan Lautan Pasifik Tengah/Timur akibat kelemahan Angin Timuran; menyebabkan <strong>kemarau panjang, krisis bekalan air, jerebu, dan kemerosotan hasil pertanian</strong> di Asia Tenggara/Malaysia. <em>La Niña</em> ialah penyejukan luar biasa Pasifik Timur yang membawa <strong>hujan lebat luar biasa dan banjir besar</strong> di Malaysia.</li>
+        <li><strong>Pulau Haba Bandar (UHI):</strong> Suhu pusat bandar lebih tinggi 2°C–6°C berbanding pinggir/luar bandar akibat permukaan konkrit/tar beralbedo rendah (menyerap haba), kekurangan litupan tumbuhan, haba pendam daripada kenderaan/penyaman udara/kilang, dan bangunan pencakar langit yang memerangkap aliran angin.</li>
+        <li><strong>Jerebu:</strong> Peningkatan kepekatan zarah terampai (PM2.5, PM10) di atmosfera akibat pembakaran terbuka, kebakaran hutan/tanah gambut, pelepasan asap kenderaan, dan industri. Menjejaskan kesihatan (asma, radang paru-paru), jarak penglihatan (pengangkutan udara/laut tergendala), dan mengurangkan fotosintesis.</li>
+        <li><strong>Hujan Asid (pH &lt; 5.6):</strong> Tindak balas gas sulfur dioksida (SO₂) dan nitrogen oksida (NOₓ) dengan wap air membentuk asid sulfurik &amp; asid nitrik. Memusnahkan hutan, mengasidkan tanah/tasik (kematian ikan), dan menghakis bangunan batu kapur/besi.</li>
+        <li><strong>Pemanasan Global &amp; Kesan Rumah Hijau:</strong> Peningkatan gas rumah hijau (CO₂, CH₄, N₂O, CFC) memerangkap bahangan bumi gelombang panjang. Kesan: pencairan glasier, kenaikan aras laut (menenggelamkan kawasan pesisir), cuaca ekstrem, dan gangguan jaminan makanan.</li>
+      </ul>`
+  },
+
+  // TEMA 3: SISTEM EKOLOGI
+  {
+    id: "t3_1", theme: "tema3", themeName: "Tema 3: Sistem Ekologi", code: "3.1–3.2",
+    title: "Konsep Ekosistem, Komponen Biotik/Abiotik & Aliran Tenaga (Piramid Ekologi)",
+    hp: "Mentakrifkan ekosistem, komponen biotik/abiotik serta menghuraikan rantai makanan, siratan makanan, piramid ekologi, dan Hukum 10% aliran tenaga.",
+    html: `
+      <p><strong>Ekosistem</strong> ialah satu sistem ekologi yang terbentuk daripada interaksi saling bergantung antara komponen hidup (<strong>biotik</strong>: pengeluar, pengguna, pengurai) dengan komponen bukan hidup (<strong>abiotik</strong>: cahaya matahari, air, tanih, udara, nutrien mineral, suhu) dalam sesuatu habitat.</p>
+      <h4 class="note-h4">Aliran Tenaga &amp; Peraturan 10% (Lindeman)</h4>
+      <ul class="note-list">
+        <li>Tenaga mengalir secara <strong>sehala</strong> (tidak berkitar) bermula daripada matahari → <strong>Aras Trofik 1 (Pengeluar/Autotrof)</strong> melalui proses fotosintesis → <strong>Aras Trofik 2 (Pengguna Primer/Herbivor)</strong> → <strong>Aras Trofik 3 (Pengguna Sekunder/Karnivor)</strong> → <strong>Aras Trofik 4 (Pengguna Tertier/Omnivor-Karnivor puncak)</strong> → <strong>Pengurai (Bakteria &amp; Kulat)</strong>.</li>
+        <li><strong>Hukum 10%:</strong> Hanya ~<strong>10% tenaga</strong> dipindahkan ke aras trofik seterusnya; baki ~<strong>90% hilang</strong> ke persekitaran sebagai haba melalui respirasi, pergerakan, perkumuhan, dan bahagian yang tidak dimakan. Sebab itu piramid tenaga sentiasa berbentuk tirus ke atas dan bilangan aras trofik terhad (4–5 aras).</li>
+      </ul>`
+  },
+  {
+    id: "t3_2", theme: "tema3", themeName: "Tema 3: Sistem Ekologi", code: "3.3–3.5",
+    title: "Kitaran Biogeokimia, Jenis Ekosistem Utama & Gangguan Ekosistem",
+    hp: "Menghuraikan kitaran nutrien (karbon, nitrogen, oksigen), ciri ekosistem daratan dan akuatik, serta punca gangguan keseimbangan ekosistem.",
+    html: `
+      <h4 class="note-h4">1. Kitaran Nutrien (Berkitar Secara Berterusan)</h4>
+      <ul class="note-list">
+        <li><strong>Kitaran Karbon:</strong> CO₂ diserap tumbuhan melalui fotosintesis, dipindahkan melalui rantai makanan, dan dibebaskan semula melalui respirasi, pereputan oleh pengurai, serta pembakaran bahan api fosil.</li>
+        <li><strong>Kitaran Nitrogen:</strong> Gas N₂ atmosfera ditukar kepada nitrat oleh bakteria pengikat nitrogen (<em>Rhizobium</em> di nodul akar kekacang) dan kilat; diserap tumbuhan; diuraikan semula oleh bakteria pendenitritan ke atmosfera.</li>
+      </ul>
+      <h4 class="note-h4">2. Ekosistem Daratan &amp; Akuatik Utama di Malaysia</h4>
+      <ul class="note-list">
+        <li><strong>Ekosistem Hutan Hujan Tropika:</strong> Berkanopi 4 lapisan (renjong, kanopi utama, lapisan tengah, lantai hutan), biodiversiti tertinggi, berfungsi sebagai peparu bumi, kawasan tadahan air, dan penstabil cerun.</li>
+        <li><strong>Ekosistem Hutan Paya Bakau (Akuatik/Pesisir):</strong> Spesies <em>Rhizophora</em> &amp; <em>Avicennia</em> berakar jangkang/ceracak; berfungsi sebagai zon penampan hakisan ombak/tsunami, penapis bahan pencemar, dan tapak pembiakan/asuhan ikan, udang, dan ketam.</li>
+        <li><strong>Ekosistem Terumbu Karang:</strong> Habitat marin kaya biodiversiti, pemecah ombak semula jadi, dan tarikan ekopelancongan (cth: Pulau Redang, Sipadan).</li>
+      </ul>
+      <h4 class="note-h4">3. Gangguan Keseimbangan Ekosistem</h4>
+      <p>Berlaku secara <strong>semula jadi</strong> (kebakaran hutan akibat El Niño, letusan gunung berapi, wabak) atau <strong>aktiviti manusia</strong> (pembalakan haram, pembukaan ladang monokultur, pembandaran, pencemaran efluen kilang/tumpahan minyak, penangkapan ikan berlebihan).</p>`
+  },
+  {
+    id: "t3_3", theme: "tema3", themeName: "Tema 3: Sistem Ekologi", code: "3.7",
+    title: "Pemeliharaan dan Pemuliharaan Alam Sekitar (Sukatan Rasmi)",
+    hp: "(a) Mentakrifkan konsep pemeliharaan dan pemuliharaan alam sekitar; (b) Mencadangkan langkah pemeliharaan dan pemuliharaan alam sekitar.",
+    html: `
+      <div class="callout callout-tip">
+        <strong>Definisi Tepat Mengikut Sukatan Pelajaran Rasmi:</strong><br>
+        • <strong>Pemeliharaan:</strong> Usaha <em>perlindungan dan pengurusan sumber semula jadi</em> supaya kekal dalam keadaan asal dan tidak diganggu/dimusnahkan (pencegahan awal).<br>
+        • <strong>Pemuliharaan:</strong> Usaha <em>membaiki atau membaik pulih sumber yang telah mengalami gangguan</em> atau kemerosotan supaya dapat kembali berfungsi secara produktif.
+      </div>
+      <h4 class="note-h4">Langkah Pemeliharaan &amp; Pemuliharaan Alam Sekitar</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Pendekatan</th><th>Langkah Pemeliharaan (Perlindungan)</th><th>Langkah Pemuliharaan (Baik Pulih)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Perundangan</strong></td><td>Pewartaan Hutan Simpan Kekal, Taman Negara &amp; Taman Laut; penguatkuasaan Akta Kualiti Alam Sekeliling 1974 (pindaan terkini) &amp; laporan EIA wajib sebelum projek.</td><td>Mewajibkan pemaju/pelombong membaik pulih tapak selepas operasi; denda &amp; kompaun pemulihan pencemaran sungai.</td></tr>
+          <tr><td><strong>Pengurusan &amp; Teknikal</strong></td><td>Sistem Penebangan Memilih (SMS), penggunaan tenaga boleh baharu, zon penampan pesisir pantai.</td><td><strong>Penghutanan semula</strong> (<em>reforestation</em>), penanaman semula bakau, pemuliharaan terumbu karang buatan (tukun tiruan), rawatan efluen/kolam pengoksidaan, biopemulihan sungai.</td></tr>
+          <tr><td><strong>Pendidikan &amp; Kempen</strong></td><td>Pendidikan alam sekitar di sekolah/IPTA, kempen kesedaran awam, NGO (WWF, MNS), amalan 3R/5R.</td><td>Program sukarelawan gotong-royong pembersihan pantai/sungai dan penanaman pokok komuniti.</td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: "t3_4", theme: "tema3", themeName: "Tema 3: Sistem Ekologi", code: "3.8",
+    title: "Kaitan Sistem Ekologi dengan Manusia & Ekosistem Buatan Manusia",
+    hp: "(a) Membincangkan kepentingan sistem ekologi kepada manusia (daratan & akuatik); (b) Menghuraikan ekosistem buatan manusia.",
+    html: `
+      <h4 class="note-h4">1. Kepentingan Sistem Ekologi kepada Manusia</h4>
+      <ul class="note-list">
+        <li><strong>Kepentingan Ekosistem Daratan:</strong> Membekalkan sumber kayu balak/rotan/ubatan herba (tongkat ali, kacip fatimah); berfungsi sebagai <strong>kawasan tadahan air</strong> &amp; mengawal banjir kilat; menyerap CO₂ dan membebaskan O₂ (mengawal suhu mikro); tarikan <strong>ekopelancongan</strong> (Taman Negara Pahang, Kinabalu) dan penyelidikan R&amp;D.</li>
+        <li><strong>Kepentingan Ekosistem Akuatik:</strong> Sumber <strong>protein marin/air tawar</strong> (ikan, udang, kerang) dan akuakultur; zon penampan hakisan ombak &amp; ribut (hutan paya bakau); sumber air bersih domestik/pertanian/industri; laluan pengangkutan air dan pelancongan pulau/selam skuba.</li>
+      </ul>
+      <h4 class="note-h4">2. Ekosistem Buatan Manusia (Sukatan Rasmi)</h4>
+      <p>Merujuk kepada <strong>ekosistem semula jadi yang telah diubah suai atau dibina oleh manusia</strong> bagi memenuhi keperluan ekonomi, sosial, dan rekreasi. Memerlukan input tenaga dan pengurusan berterusan daripada manusia untuk kekal stabil:</p>
+      <ul class="note-list">
+        <li><strong>Ekosistem Tasik Buatan:</strong> Contoh: Tasik Kenyir (Terengganu), Tasik Temenggor (Perak), Tasik Putrajaya. Berfungsi untuk penjanaan kuasa hidroelektrik, bekalan air, kawalan banjir, ternakan ikan sangkar, dan pelancongan.</li>
+        <li><strong>Ekosistem Kawasan Pertanian:</strong> Contoh: Sawah padi (MADA Kedah), ladang kelapa sawit/getah. Komponen biotik dikawal (tanaman tunggal/monokultur) dengan input baja, pengairan, dan kawalan perosak.</li>
+        <li><strong>Ekosistem Kawasan Penghutanan Semula:</strong> Ladang hutan komersial (spesies cepat membesar seperti <em>Acacia mangium</em>, batai, getah klon balak) dan kawasan tebus guna bekas lombong/balak untuk memulihkan keseimbangan ekologi dan stok kayu.</li>
+        <li><strong>Ekosistem Bandar:</strong> Persekitaran binaan manusia (bangunan, jalan, taman bandar, tasik rekreasi seperti Taman Tasik Titiwangsa / KLCC Park) dengan kepadatan penduduk tinggi, aliran tenaga dan bahan yang bergantung kepada import dari luar bandar.</li>
+      </ul>`
+  },
+
+  // TEMA 4: PENDUDUK
+  {
+    id: "t4_1", theme: "tema4", themeName: "Tema 4: Penduduk", code: "4.1.1",
+    title: "Penduduk Sebagai Sumber Manusia (Kuantiti & Kualiti)",
+    hp: "(a) Mentakrifkan konsep penduduk sebagai sumber manusia; (b) Menghuraikan ukuran secara Kuantiti dan Kualiti; (c) Menjelaskan faktor yang mempengaruhi kualiti dan kuantiti penduduk.",
+    html: `
+      <div class="callout callout-tip"><strong>Konsep Rasmi:</strong> Penduduk sebagai sumber manusia merujuk kepada <strong>penduduk sebagai aset sesebuah negara yang merangkumi aspek kuantiti dan kualiti</strong> yang berupaya memajukan sumber semula jadi serta menjana pembangunan sosioekonomi. <strong>Asas penduduk:</strong> Individu → Keluarga → Komuniti → Masyarakat.</div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Dimensi</th><th>Indikator Ukuran</th><th>Huraian Berorientasikan Skema</th></tr></thead>
+        <tbody>
+          <tr><td><strong>KUANTITI</strong></td><td>• Bilangan / saiz penduduk<br>• Struktur umur<br>• Jantina<br>• Taburan (padat/sederhana/jarang)</td><td>• <strong>Umur:</strong> Muda (0–14 thn, tidak produktif/tanggungan), Dewasa (15–64 thn, tenaga kerja produktif), Tua (65+ thn, tanggungan).<br>• <strong>Jantina:</strong> Lelaki lazimnya dominan dalam sektor primer/fizikal berat di negara membangun; perempuan semakin dominan dalam sektor pembuatan berteknologi &amp; perkhidmatan di negara maju/membangun.<br>• Saiz besar menyediakan pasaran domestik luas &amp; bekalan buruh mencukupi.</td></tr>
+          <tr><td><strong>KUALITI</strong></td><td>• Taraf pendidikan<br>• Kemahiran<br>• Kesihatan<br>• Sikap</td><td>• <strong>Pendidikan:</strong> Kadar celik huruf tinggi, akses prasekolah hingga universiti/TVET melahirkan modal insan berilmu.<br>• <strong>Kemahiran:</strong> Cekap teknologi, mudah menerima inovasi &amp; berproduktiviti tinggi.<br>• <strong>Kesihatan:</strong> Cergas fizikal &amp; mental, jangka hayat panjang, kadar cuti sakit rendah.<br>• <strong>Sikap:</strong> Berdisiplin, berintegriti, bermotivasi tinggi, proaktif, dan mempunyai nilai murni.</td></tr>
+        </tbody>
+      </table></div>
+      <h4 class="note-h4">Faktor Mempengaruhi Kuantiti &amp; Kualiti Penduduk</h4>
+      <ul class="note-list">
+        <li><strong>Mempengaruhi Kuantiti:</strong> Kadar kelahiran &amp; kesuburan, kadar kematian, tahap kesihatan/perubatan, migrasi masuk/keluar, dasar kependudukan kerajaan, kestabilan politik, dan sosiobudaya/umur berkahwin.</li>
+        <li><strong>Mempengaruhi Kualiti:</strong> Pelaburan pendidikan &amp; latihan kemahiran (TVET/STEM), kualiti kemudahan kesihatan &amp; pemakanan seimbang, tahap pendapatan/kemiskinan, prasarana ICT/digital, serta budaya kerja &amp; dasar pembangunan modal insan.</li>
+      </ul>`
+  },
+  {
+    id: "t4_2", theme: "tema4", themeName: "Tema 4: Penduduk", code: "4.1.2",
+    title: "Penduduk Sebagai Ejen Perubahan (Alam Sekitar Fizikal & Manusia)",
+    hp: "(d) Menjelaskan peranan manusia sebagai ejen perubahan terhadap (i) Alam sekitar fizikal dan (ii) Alam sekitar manusia pada skala dunia.",
+    html: `
+      <h4 class="note-h4">1. Ejen Perubahan Alam Sekitar Fizikal (4 Sistem Fizikal)</h4>
+      <ul class="note-list">
+        <li><strong>Sistem Geomorfologi:</strong> Pemotongan cerun untuk lebuh raya/perumahan, perlombongan, dan pertanian di tanah tinggi (cth: Cameron Highlands) mempercepat <strong>hakisan permukaan cerun, tanah runtuh, dan pemendapan kelodak</strong>.</li>
+        <li><strong>Sistem Atmosfera:</strong> Perindustrian, pembandaran, dan pembakaran bahan api fosil mengubah iklim mikro (Pulau Haba Bandar), mencetuskan jerebu, hujan asid, dan pemanasan global.</li>
+        <li><strong>Sistem Hidrologi:</strong> Pembinaan empangan mengubah rejim aliran sungai; penurapan permukaan bandar mengurangkan kadar susupan air lalu meningkatkan larian air permukaan dan <strong>banjir kilat</strong>; pelepasan efluen mencemarkan kualiti air.</li>
+        <li><strong>Sistem Ekologi:</strong> Penyahhutanan memusnahkan habitat dan rantai makanan; sebaliknya, manusia juga mencipta ekosistem buatan &amp; penghutanan semula.</li>
+      </ul>
+      <h4 class="note-h4">2. Ejen Perubahan Alam Sekitar Manusia</h4>
+      <ul class="note-list">
+        <li><strong>Perubahan Ekonomi:</strong> Tenaga kerja manusia mengubah struktur ekonomi tradisional (sektor primer/pertanian sara diri) kepada sektor ekonomi moden (perindustrian, perkhidmatan, ekonomi digital). Penduduk juga menjadi <strong>pengguna</strong> yang mengembangkan permintaan dan penawaran barangan.</li>
+        <li><strong>Perubahan Sosial &amp; Landskap Budaya:</strong> Membina dan mengembangkan infrastruktur asas (jalan raya, bekalan air/elektrik, MRT/LRT), infrastruktur sosial (sekolah, hospital, universiti), memacu <strong>revolusi teknologi perhubungan dan telekomunikasi (5G, AI)</strong>, serta memperluas proses pembandaran (dari kampung ke bandar raya global).</li>
+      </ul>`
+  },
+  {
+    id: "t4_3", theme: "tema4", themeName: "Tema 4: Penduduk", code: "4.2",
+    title: "Pertumbuhan Penduduk: Konsep, Faktor, Formula Logaritma & Kesan",
+    hp: "Mentakrifkan pertumbuhan penduduk, membezakan pertumbuhan semula jadi & pertumbuhan penduduk, menghitung dengan formula r = 1/n ln(Pn/Po) × 100, membandingkan pola/trend negara maju/membangun/mundur, dan kesan demografi & sosioekonomi.",
+    html: `
+      <p><strong>Pertumbuhan Penduduk</strong> merujuk kepada <strong>peratus perubahan jumlah penduduk pada skala ruang dan masa tertentu</strong> (sama ada bertambah positif, statik, atau berkurang negatif).</p>
+      <div class="callout callout-formula">
+        <strong>Proses &amp; Formula Wajib Hafal:</strong><br>
+        1. <strong>Pertumbuhan Semula Jadi</strong> = Kadar Kelahiran − Kadar Kematian<br>
+        2. <strong>Pertumbuhan Penduduk</strong> = (Kelahiran − Kematian) + Migrasi Bersih<br>
+        3. <strong>Kadar Pertumbuhan Tahunan:</strong> r = (1 / n) × ln(Pn / Po) × 100<br>
+        <em>Di mana: r = kadar pertumbuhan (%), n = bilangan tahun, Pn = penduduk tahun semasa, Po = penduduk tahun asas, ln = logaritma semula jadi (Log e).</em>
+      </div>
+      <div class="callout callout-tip"><strong>Data Terkini Malaysia (DOSM 2024–2026):</strong> Jumlah penduduk Malaysia ~34.1 juta (2024/2025) dengan kadar pertumbuhan tahunan sekitar ~1.0%–1.9% (dipengaruhi pemulihan migrasi pekerja bukan warganegara, manakala Kadar Kesuburan Jumlah [TFR] warganegara telah menurun di bawah paras penggantian 2.1 kepada ~1.7 anak/wanita).</div>
+      <h4 class="note-h4">Perbandingan Kadar, Pola &amp; Trend Pertumbuhan Penduduk Dunia</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Kategori Negara</th><th>Kadar Pertumbuhan</th><th>Pola &amp; Ciri Demografi</th><th>Faktor Utama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Negara Mundur</strong><br>(cth: Niger, Chad, Somalia)</td><td>Sangat Tinggi (&gt; 2.5% – 3.5%)</td><td>Kelahiran sangat tinggi, kematian sederhana/menurun; piramid <strong>Progresif</strong>; nisbah tanggungan muda tinggi.</td><td>Taraf pendidikan &amp; perancangan keluarga rendah, kahwin awal, keperluan buruh pertanian, nilai budaya ramai anak.</td></tr>
+          <tr><td><strong>Negara Sedang Membangun</strong><br>(cth: Malaysia, Indonesia, Vietnam)</td><td>Sederhana &amp; Menurun (0.8% – 1.8%)</td><td>Kelahiran kian menurun, kematian rendah, jangka hayat meningkat; piramid <strong>Perantaraan</strong>; menuju fasa penuaan.</td><td>Pembandaran pesat, wanita berkerjaya, kos sara hidup meningkat, akses perubatan &amp; perancangan keluarga moden baik.</td></tr>
+          <tr><td><strong>Negara Maju</strong><br>(cth: Jepun, Jerman, Korea Selatan)</td><td>Sangat Rendah / Negatif (&lt; 0.3% atau negatif)</td><td>Kelahiran amat rendah, kematian rendah (namun nisbah warga emas tinggi); piramid <strong>Regresif</strong>; krisis penduduk menua.</td><td>Gaya hidup individu/kerjaya, kos membesarkan anak tinggi, kahwin lewat/membujang, kebergantungan kepada teknologi &amp; imigran mahir.</td></tr>
+        </tbody>
+      </table></div>
+      <h4 class="note-h4">Kesan Pertumbuhan Penduduk terhadap Demografi &amp; Sosioekonomi</h4>
+      <ul class="note-list">
+        <li><strong>Pertumbuhan Pesat (Negara Mundur/Membangun):</strong> <em>Positif:</em> Bekalan buruh ramai, pasaran domestik besar. <em>Negatif:</em> Pengangguran, tekanan terhadap kemudahan sekolah/hospital/perumahan, kemiskinan bandar/setinggan, degradasi sumber semula jadi.</li>
+        <li><strong>Pertumbuhan Perlahan/Negatif (Negara Maju):</strong> <em>Positif:</em> Taraf hidup per kapita tinggi, tekanan sumber fizikal rendah. <em>Negatif:</em> Kekurangan tenaga buruh tempatan, peningkatan <strong>beban tanggungan warga emas</strong> (kos pencen &amp; penjagaan kesihatan meningkat), pengecutan pasaran domestik.</li>
+      </ul>`
+  },
+  {
+    id: "t4_4", theme: "tema4", themeName: "Tema 4: Penduduk", code: "4.3.1–4.3.2",
+    title: "Konsep, Pola & Faktor Mempengaruhi Taburan Penduduk",
+    hp: "(a–b) Mentakrifkan dan mengenal pasti pola taburan (Padat, Sederhana, Jarang) di Malaysia; (c–d) Menjelaskan dan menilai faktor mempengaruhi taburan penduduk.",
+    html: `
+      <p><strong>Taburan Penduduk</strong> ialah <strong>sebaran atau agihan penduduk di atas sesuatu ruang muka bumi</strong> secara tidak sekata, diukur melalui kepadatan penduduk (orang/km²).</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Pola Taburan</th><th>Kepadatan (Anggaran Malaysia)</th><th>Kawasan Contoh di Malaysia</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Padat</strong></td><td>&gt; 200 orang/km²</td><td>Lembah Klang (WP Kuala Lumpur, Putrajaya, Selangor), Pulau Pinang, Lembah Kinta (Ipoh), Melaka, Johor Bahru, Kuching, Kota Kinabalu.</td></tr>
+          <tr><td><strong>Sederhana</strong></td><td>50 – 200 orang/km²</td><td>Kawasan pertanian komersial &amp; tanah rancangan FELDA (Jengka, Pahang; Segamat, Johor), dataran padi (Dataran Kedah–Perlis, Kelantan), bandar sederhana.</td></tr>
+          <tr><td><strong>Jarang</strong></td><td>&lt; 50 orang/km²</td><td>Pedalaman bergunung-ganang &amp; berhutan tebal (Banjaran Titiwangsa, Hulu Pahang/Kelantan, Kapit &amp; Belaga di Sarawak, Kinabatangan &amp; Pensiangan di Sabah).</td></tr>
+        </tbody>
+      </table></div>
+      <h4 class="note-h4">Penilaian Faktor Mempengaruhi Taburan Penduduk</h4>
+      <ul class="note-list">
+        <li><strong>Faktor Fizikal (Bentuk Muka Bumi, Tanih, Iklim, Saliran):</strong> Tanah pamah rata dan subur (aluvium) memudahkan petempatan &amp; pengangkutan; kawasan pedalaman bercerun curam dan berpaya menghalang tumpuan.</li>
+        <li><strong>Faktor Ekonomi (Faktor Paling Dominan Masa Kini):</strong> Tumpuan sektor perindustrian, perdagangan, perkhidmatan, dan pelabuhan menawarkan peluang pekerjaan bergaji lumayan menarik tumpuan tinggi di Pantai Barat Semenanjung.</li>
+        <li><strong>Faktor Sosial &amp; Pengangkutan:</strong> Kemudahan lebuh raya (PLUS, LPT, Pan Borneo), rel (ETS, MRT), universiti, hospital pakar, dan utiliti lengkap.</li>
+        <li><strong>Faktor Dasar Kerajaan &amp; Sejarah:</strong> Warisan perlombongan bijih timah/pelabuhan kolonial di Pantai Barat; dasar pembukaan wilayah baharu (FELDA, KETENGAH, KESEDAR, koridor ekonomi ECER, SCORE, SDC) untuk menyelerakkan taburan.</li>
+      </ul>`
+  },
+  {
+    id: "t4_5", theme: "tema4", themeName: "Tema 4: Penduduk", code: "4.3.3",
+    title: "Ketidakseimbangan Taburan Penduduk: Kesan & Langkah Mengatasi",
+    hp: "(e) Menghuraikan kesan ketidakseimbangan taburan penduduk (alam sekitar, sumber, politik, ekonomi, sosial); (f) Mencadangkan langkah mengatasi.",
+    html: `
+      <h4 class="note-h4">Kesan Ketidakseimbangan Taburan Penduduk</h4>
+      <ul class="note-list">
+        <li><strong>Alam Sekitar:</strong> Kawasan padat mengalami pencemaran udara/air/bunyi, Pulau Haba Bandar, banjir kilat, dan pelupusan sisa pepejal kronik; kawasan jarang kurang terancam namun berisiko eksploitasi hutan tanpa kawalan.</li>
+        <li><strong>Sumber:</strong> Tekanan &amp; kehabisan sumber tanah, air bersih, dan tenaga di kawasan padat; sebaliknya sumber tanah pertanian dan mineral di kawasan jarang/luar bandar <strong>terbiar/tidak dibangunkan secara optimum</strong>.</li>
+        <li><strong>Ekonomi:</strong> Jurang pembangunan wilayah dan pendapatan yang lebar antara Pantai Barat dengan Pantai Timur/Sabah/Sarawak; kesesakan lalu lintas dan kos sara hidup/hartanah melambung di kawasan padat.</li>
+        <li><strong>Sosial:</strong> Masalah perumahan setinggan, jenayah, tekanan mental, dan kesesakan kemudahan kesihatan/sekolah di bandar padat; kekurangan prasarana asas &amp; golongan belia (ketandusan pewaris) di luar bandar.</li>
+        <li><strong>Politik:</strong> Ketidakseimbangan persempadanan kawasan pilihan raya, tuntutan pengagihan peruntukan pembangunan wilayah yang lebih adil (cth: isu MA63 Sabah/Sarawak dan Pantai Timur).</li>
+      </ul>
+      <h4 class="note-h4">Langkah Mengatasi Ketidakseimbangan Taburan</h4>
+      <ul class="note-list">
+        <li><strong>Penyelerakan Industri &amp; Koridor Ekonomi:</strong> Membina zon perindustrian di luar bandar/wilayah kurang maju (ECER, SCORE, SDC, NCER) bersama insentif cukai pelabur.</li>
+        <li><strong>Pembangunan Bandar Baharu &amp; Pusat Pertumbuhan Desa:</strong> Membangunkan bandar satelit dan bandar wilayah untuk mengalih tumpuan dari ibu negara.</li>
+        <li><strong>Naik Taraf Jaringan Pengangkutan &amp; Digital:</strong> Projek ECRL, Lebuhraya Pan Borneo, dan capaian internet 5G/JENDELA luar bandar menggalakkan kerja jarak jauh (<em>remote work</em>) dan pelaburan desa.</li>
+        <li><strong>Pemodenan Pertanian &amp; Agropelancongan:</strong> Pertanian pintar/moden meningkatkan pendapatan penduduk desa supaya belia kekal menetap.</li>
+      </ul>`
+  },
+  {
+    id: "t4_6", theme: "tema4", themeName: "Tema 4: Penduduk", code: "4.3.4",
+    title: "Isu Kependudukan Kini & Kependudukan dari Aspek Geopolitik (ELEMEN BAHARU!)",
+    hp: "(g) Menjelaskan isu dan impak kependudukan kini; (h) Menjelaskan kependudukan dari aspek geopolitik (pola/taburan ruang & masa); (i) Menjelaskan pengaruh geopolitik terhadap dasar kerajaan, sumber, sosioekonomi, dan pembangunan fizikal.",
+    html: `
+      <div class="callout callout-warn"><strong>PERHATIAN CALON 2026/2027:</strong> Subtopik <strong>Aspek Geopolitik</strong> ialah komponen baharu yang sangat berpotensi tinggi ditanya dalam Bahagian A (Struktur) atau Bahagian C (Esei)!</div>
+      <h4 class="note-h4">1. Isu &amp; Impak Kependudukan Kini</h4>
+      <ul class="note-list">
+        <li><strong>Penduduk Menua (Ageing Nation):</strong> Malaysia dijangka mencapai status negara tua (penduduk 60+ &ge; 15% atau 65+ &ge; 14%) menjelang 2030–2040. Kesan: peningkatan kos kesihatan/pencen, kekurangan tenaga kerja muda, perlunya ekonomi penjagaan (<em>care economy</em>).</li>
+        <li><strong>Buruh &amp; Kebergantungan Pekerja Asing:</strong> Kebanjiran buruh asing berkemahiran rendah, aliran keluar wang (remitan), serta isu <em>brain drain</em> (penghijrahan profesional tempatan ke luar negara).</li>
+        <li><strong>Pelarian, Kesesakan &amp; Alam Sekitar:</strong> Kemasukan pelarian/migran tidak berdokumen (isu sosial &amp; keselamatan), krisis kemampuan memiliki rumah di bandar, kesesakan trafik, serta tekanan terhadap air dan sisa pepejal.</li>
+      </ul>
+      <h4 class="note-h4">2. Konsep Geopolitik &amp; Tingkah Laku Politik (Sukatan Rasmi)</h4>
+      <ul class="note-list">
+        <li><strong>Konsep Geopolitik:</strong> Ciri geografi tertentu seperti <strong>kedudukan/lokasi, wilayah, negeri, sumber, topografi, iklim, jarak, pergerakan penduduk, saiz dan bentuk negeri, serta demografi</strong> yang memberikan kesan dan pengaruh terhadap dasar serta tindakan politik.</li>
+        <li><strong>Tingkah Laku Politik:</strong> Merujuk kepada <strong>pemikiran, respons, dan tindak balas penduduk</strong> terhadap pemilihan, pembentukan, dan pelaksanaan sesuatu dasar kerajaan.</li>
+        <li><strong>Pola &amp; Taburan Geopolitik Mengikut Ruang &amp; Masa:</strong> Dianalisis mengikut kewilayahan (<strong>Zon Utara, Zon Selatan, Zon Timur, Zon Tengah, Sabah, dan Sarawak</strong>) serta jurang <strong>bandar vs luar bandar</strong> menggunakan piramid penduduk, data banci, peta aliran, dan peta taburan penduduk.</li>
+        <li><strong>Faktor Mempengaruhi Tingkah Laku Politik:</strong> Umur (cth: Undi18/pengundi muda vs pengundi emas), taraf pendidikan, pengaruh media/media sosial, dasar kerajaan, kestabilan ekonomi (kos sara hidup), kepimpinan, dan isu antarabangsa.</li>
+      </ul>
+      <h4 class="note-h4">3. Pengaruh Geopolitik (Kesan Positif &amp; Negatif)</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Aspek</th><th>Kesan Positif</th><th>Kesan Negatif</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dasar Kerajaan</strong></td><td>Dasar lebih responsif kepada keperluan tempatan (cth: subsidi bersasar, pemerkasaan wilayah Sabah/Sarawak, dasar perumahan mampu milik bandar).</td><td>Dasar bersifat populis jangka pendek demi undi; ketidakstabilan dasar jika berlaku perubahan tampuk politik yang kerap.</td></tr>
+          <tr><td><strong>Penggunaan Sumber</strong></td><td>Pengagihan royalti hasil sumber (petroleum, air, hutan) lebih adil dan diurus secara lestari melalui tekanan masyarakat sivil.</td><td>Konflik tuntutan sumber antara negeri/kerajaan persekutuan; eksploitasi sumber berisiko berlaku tanpa kawalan di kawasan terpencil.</td></tr>
+          <tr><td><strong>Pembangunan Sosioekonomi</strong></td><td>Merapatkan jurang ekonomi bandar–luar bandar, meningkatkan peluang pendidikan, kesihatan, dan pelaburan asing hasil kestabilan geopolitik.</td><td>Polarisasi wilayah/etnik, ketidaksamarataan agihan peruntukan antara kawasan penyokong dengan pembangkang.</td></tr>
+          <tr><td><strong>Pembangunan Fizikal</strong></td><td>Memacu projek infrastruktur mega strategik merentas wilayah (Lebuhraya Pan Borneo, ECRL, pelabuhan, jaringan 5G luar bandar).</td><td>Projek gajah putih atau tertangguh akibat pertikaian politik; kerosakan alam sekitar jika pembangunan mengabaikan aspek fizikal/EIA.</td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: "t4_7", theme: "tema4", themeName: "Tema 4: Penduduk", code: "4.4",
+    title: "Kemahiran Geografi Penduduk (Graf, Peta Koroplet & Piramid Penduduk)",
+    hp: "Mengira, melukis, melabel, mempersembahkan, dan mentafsir data pertumbuhan, kepadatan (peta koroplet), serta piramid penduduk (Progresif, Perantaraan, Regresif).",
+    html: `
+      <ul class="note-list">
+        <li><strong>Tafsiran Data:</strong> Wajib menyatakan <strong>ciri utama, pola (tertinggi/terendah/perbezaan), dan trend (meningkat/menurun/turun naik)</strong> berserta angka &amp; unit tepat daripada jadual/rajah, serta ramalan trend masa depan dan implikasi politik/ekonomi.</li>
+        <li><strong>Peta Koroplet (Kepadatan Penduduk):</strong> Menggunakan ton warna/lorekan seragam dari cerah (jarang) ke gelap (padat) mengikut kelas sela yang konsisten; wajib ada <strong>Tajuk, Petunjuk (sela kelas + unit orang/km²), Arah Utara, dan Skala</strong>.</li>
+        <li><strong>3 Bentuk Piramid Penduduk Wajib Kuasai:</strong>
+          <ol style="padding-left:18px; margin-top:5px;">
+            <li><strong>Piramid Progresif (Tapak lebar, puncak tirus, sisi cekung):</strong> Kelahiran &amp; kematian tinggi, jangka hayat rendah, majoriti penduduk muda (negara mundur).</li>
+            <li><strong>Piramid Perantaraan / Stabil (Tapak sederhana/mula mengecil, bahagian tengah kembung):</strong> Kelahiran menurun, kumpulan dewasa produktif besar, jangka hayat meningkat (negara membangun seperti Malaysia).</li>
+            <li><strong>Piramid Regresif / Menua (Tapak sempit, puncak lebar seperti gasing/tempayan terbalik):</strong> Kelahiran amat rendah, jangka hayat tinggi, penduduk tua ramai (negara maju seperti Jepun, Jerman).</li>
+          </ol>
+        </li>
+      </ul>
+      <div class="callout callout-tip">💡 Gunakan tab <strong>🗺️ Rajah SVG Interaktif</strong> (Piramid Penduduk) dan <strong>🧮 Kalkulator Kemahiran</strong> untuk berlatih secara visual dan mengira!</div>`
+  },
+
+  // TEMA 5: MIGRASI
+  {
+    id: "t5_1", theme: "tema5", themeName: "Tema 5: Migrasi", code: "5.1–5.2",
+    title: "Konsep Migrasi, Jenis Migrasi (Dalaman & Antarabangsa) & Pola Migrasi",
+    hp: "Mentakrifkan konsep migrasi serta menghuraikan jenis migrasi dalaman, migrasi antarabangsa, dan pola migrasi (arah, jumlah, komposisi aliran).",
+    html: `
+      <div class="callout callout-tip"><strong>Definisi Rasmi Sukatan:</strong> <strong>Migrasi</strong> ialah <em>pergerakan manusia dari satu tempat ke tempat yang lain merentasi sempadan ruang dan masa dengan tujuan untuk menetap secara sementara atau kekal</em> di tempat yang baharu.</div>
+      <h4 class="note-h4">1. Jenis Migrasi Dalaman (Dalam Sempadan Negara)</h4>
+      <ul class="note-list">
+        <li><strong>Luar Bandar ke Bandar:</strong> Aliran tradisional utama (belia desa berhijrah ke Lembah Klang, Pulau Pinang, Johor Bahru untuk pekerjaan &amp; pendidikan tinggi).</li>
+        <li><strong>Bandar ke Bandar:</strong> Aliran paling dominan di Malaysia moden (penghijrahan antara bandar kecil/sederhana ke bandar raya besar atau pertukaran tempat kerja/naik pangkat).</li>
+        <li><strong>Bandar ke Luar Bandar (termasuk Migrasi Pinggir Bandar):</strong> <em>Migrasi pinggir bandar</em> merujuk kepada penghijrahan penduduk bandar ke kawasan luar bandar/pinggir yang <strong>sedang mengalami transisi ke arah bandar</strong> (suburbanisasi — cth: dari pusat KL ke Kajang, Bangi, Rawang, Nilai) kerana harga rumah lebih mampu milik dan persekitaran tenang, serta pesara pulang ke kampung.</li>
+        <li><strong>Luar Bandar ke Luar Bandar:</strong> Berkaitan pembukaan tanah rancangan pertanian (FELDA, FELCRA, KETENGAH) atau perkahwinan antara desa.</li>
+      </ul>
+      <h4 class="note-h4">2. Jenis Migrasi Antarabangsa (Merentasi Sempadan Negara)</h4>
+      <ul class="note-list">
+        <li><strong>Antara Negara (Serantau):</strong> Contoh: pekerja Indonesia, Filipina, Myanmar, Vietnam ke Malaysia; rakyat Malaysia bekerja di Singapura.</li>
+        <li><strong>Antara Benua:</strong> Contoh: profesional Asia/Malaysia berhijrah ke Eropah, Australia, Amerika Utara; pekerja Asia Selatan (Bangladesh, Nepal) ke Timur Tengah dan Asia Tenggara.</li>
+      </ul>
+      <h4 class="note-h4">3. Pola Migrasi (3 Elemen Wajib Dalam Tafsiran Peta Aliran)</h4>
+      <ul class="note-list">
+        <li><strong>Arah Aliran:</strong> Dari kawasan asal (cth: Kelantan, Kedah, Perak, Sabah) ke kawasan destinasi tumpuan (Selangor, WP KL, Johor, Pulau Pinang).</li>
+        <li><strong>Jumlah / Isi Padu Aliran:</strong> Ketebalan anak panah pada peta aliran mewakili bilangan migran (aliran besar ke koridor ekonomi utama; aliran kecil ke negeri pedalaman).</li>
+        <li><strong>Komposisi Aliran:</strong> Mengikut <strong>umur</strong> (majoriti belia produktif 18–39 tahun), <strong>jantina</strong> (kini hampir seimbang antara lelaki &amp; wanita), dan <strong>taraf pendidikan</strong> (graduan/berkemahiran tinggi ke bandar raya; separuh mahir/buruh ke sektor perladangan/pembinaan).</li>
+      </ul>`
+  },
+  {
+    id: "t5_2", theme: "tema5", themeName: "Tema 5: Migrasi", code: "5.3",
+    title: "Penilaian Faktor Migrasi (Tarikan & Tolakan)",
+    hp: "Menilai faktor tarikan dan tolakan yang mempengaruhi migrasi dalaman dan migrasi antarabangsa.",
+    html: `
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Dimensi</th><th>Faktor Tolakan (Di Kawasan Asal)</th><th>Faktor Tarikan (Di Kawasan Destinasi)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ekonomi (Paling Dominan)</strong></td><td>Peluang pekerjaan terhad, kadar pengangguran tinggi, upah rendah, kebergantungan kepada pertanian tradisional bermusim, kemiskinan.</td><td>Peluang kerja luas (perindustrian, perkhidmatan, ICT), kadar gaji/mata wang lebih tinggi (cth: SGD vs MYR; MYR vs IDR/BDT), prospek kerjaya cerah.</td></tr>
+          <tr><td><strong>Sosial &amp; Kemudahan</strong></td><td>Kekurangan IPT, hospital pakar, kemudahan rekreasi dan infrastruktur asas/internet lemah.</td><td>Kemudahan pendidikan tinggi (IPTA/IPTS), perubatan moden, pengangkutan efisien, gaya hidup moden, ikatan kekeluargaan/rangkaian migran.</td></tr>
+          <tr><td><strong>Politik &amp; Keselamatan</strong></td><td>Peperangan saudara, ketidakstabilan politik, penindasan etnik/agama (mencetuskan pelarian — cth: Rohingya, Syria, Palestin).</td><td>Keamanan, kestabilan politik, dasar keterbukaan kuota pekerja asing, perlindungan hak asasi.</td></tr>
+          <tr><td><strong>Alam Sekitar / Bencana</strong></td><td>Bencana alam berulang (banjir besar, kemarau panjang, gempa bumi, letusan gunung berapi, kesuburan tanih merosot).</td><td>Persekitaran selamat, bebas bencana utama, kualiti udara/hijau lebih baik (menarik migrasi pinggir bandar).</td></tr>
+        </tbody>
+      </table></div>`
+  },
+  {
+    id: "t5_3", theme: "tema5", themeName: "Tema 5: Migrasi", code: "5.4",
+    title: "Kesan Migrasi (Dalaman & Antarabangsa) & Langkah Mengatasi Masalah Migrasi",
+    hp: "(a) Membincangkan kesan positif dan negatif migrasi dalaman & antarabangsa (termasuk isu pelarian); (b) Mencadangkan langkah mengurangkan masalah migrasi.",
+    html: `
+      <h4 class="note-h4">1. Kesan Positif Kemasukan Migran kepada Negara/Kawasan Dituju (FOKUS ESEI 12m!)</h4>
+      <ul class="note-list">
+        <li><strong>Menampung Kekurangan Tenaga Buruh:</strong> Mengisi kekosongan sektor 3D (<em>Dirty, Dangerous, Difficult</em>) seperti perladangan, pembinaan, pembuatan, dan pembersihan agar pengeluaran ekonomi tidak terjejas.</li>
+        <li><strong>Pemindahan Kepakaran &amp; Teknologi:</strong> Kemasukan ekspatriat/migran profesional (jurutera, doktor pakar, pakar AI/kewangan) mempercepat inovasi dan daya saing negara.</li>
+        <li><strong>Memperluas Pasaran Barangan &amp; Perkhidmatan:</strong> Peningkatan bilangan pengguna merangsang permintaan sektor runcit, makanan, telekomunikasi, dan pengangkutan awam.</li>
+        <li><strong>Mempercepat Pembangunan Infrastruktur &amp; Fizikal:</strong> Tenaga kerja migran membolehkan projek lebuh raya, MRT, perumahan, dan bandar baharu disiapkan mengikut jadual.</li>
+        <li><strong>Meningkatkan Hasil Pendapatan Kerajaan:</strong> Kutipan levi pekerja asing, permit kerja, cukai tidak langsung (SST), dan sumbangan kepada KDNK.</li>
+        <li><strong>Kepelbagaian Budaya &amp; Pelancongan:</strong> Memperkaya kepelbagaian budaya, kulinari, serta jaringan perdagangan antarabangsa.</li>
+      </ul>
+      <h4 class="note-h4">2. Kesan Negatif Migrasi (Termasuk Isu Pelarian &amp; Kawasan Asal)</h4>
+      <ul class="note-list">
+        <li><strong>Negara/Kawasan Dituju:</strong> Persaingan peluang pekerjaan dengan warga tempatan, <strong>aliran keluar wang (remitan)</strong> ke luar negara, peningkatan kadar jenayah &amp; masalah sosial, kemunculan petempatan setinggan/kesesakan rumah, beban subsidi/hospital awam, penularan penyakit berjangkit, serta isu kemanusiaan/keselamatan <strong>pelarian &amp; PATI</strong>.</li>
+        <li><strong>Kawasan/Negara Asal:</strong> Kehilangan tenaga kerja muda &amp; golongan profesional (<strong><em>brain drain</em></strong>), tanah pertanian terbiar, ketidakseimbangan demografi (ramai warga emas &amp; kanak-kanak), dan keruntuhan institusi kekeluargaan.</li>
+      </ul>
+      <h4 class="note-h4">3. Langkah Mengurangkan Masalah Migrasi</h4>
+      <ul class="note-list">
+        <li><strong>Penguatkuasaan Undang-Undang &amp; Kawalan Sempadan:</strong> Memperketat kawalan pintu masuk darat/laut (APMM, JIM, PGA), sistem biometrik, dan hukuman berat kepada sindiket pemerdagangan manusia serta majikan yang menggaji PATI.</li>
+        <li><strong>Automasi, Mekanisasi &amp; TVET Tempatan:</strong> Mengurangkan kebergantungan kepada buruh asing melalui penggunaan robotik/IR 4.0, melatih belia tempatan dengan gaji progresif.</li>
+        <li><strong>Pembangunan Seimbang Luar Bandar &amp; Wilayah:</strong> Menjana peluang kerja bergaji kompetitif di kawasan asal supaya migrasi desa–bandar terkawal.</li>
+        <li><strong>Kerjasama Antarabangsa &amp; Diplomasi Pelarian:</strong> Bekerjasama dengan UNHCR dan negara jiran/ASEAN bagi pendaftaran telus, penempatan semula negara ketiga, dan penyelesaian konflik di negara asal.</li>
+      </ul>`
+  },
+  {
+    id: "t5_4", theme: "tema5", themeName: "Tema 5: Migrasi", code: "5.5",
+    title: "Kemahiran Geografi Migrasi (Peta Aliran & Carta Pai)",
+    hp: "Mengira, melukis, dan mempersembahkan data migrasi penduduk dalam bentuk jadual, peta aliran, dan carta pai.",
+    html: `
+      <ul class="note-list">
+        <li><strong>Peta Aliran Migrasi:</strong> Menggunakan anak panah yang dilukis dari titik asal ke titik destinasi. <strong>Ketebalan/lebar garisan anak panah berkadaran tepat dengan jumlah migran</strong> (menggunakan skala cth: 1 mm = 5,000 orang). Wajib lengkap dengan Tajuk, Skala Aliran, Petunjuk, dan Arah Utara.</li>
+        <li><strong>Carta Pai (Komposisi / Peratusan Migran):</strong>
+          <div class="callout callout-formula" style="margin:6px 0;">Sudut Sektor (°) = (Nilai Kategori / Jumlah Keseluruhan) × 360°<br>Peratus (%) = (Nilai Kategori / Jumlah Keseluruhan) × 100%</div>
+          Langkah melukis tepat: Susun sektor dari terbesar ke terkecil mengikut arah jam bermula dari garisan menegak jam 12, labelkan peratus (%) di dalam sektor, serta sertakan tajuk, jumlah keseluruhan (n), dan petunjuk.
+        </li>
+      </ul>`
+  }
+];
+
+/* ==================== DATA: FLASHCARDS (26 ISTILAH) ==================== */
+const FLASHCARDS = [
+  { theme: "Sistem Bumi", term: "Sistem Tertutup", def: "Sistem yang membenarkan pertukaran tenaga masuk dan keluar tetapi tiada pertukaran jisim/bahan dengan persekitaran luar. Contoh utama: Sistem Bumi secara keseluruhan." },
+  { theme: "Sistem Bumi", term: "Daya Koriolis (Kesan Putaran Bumi)", def: "Daya pembiasan akibat putaran bumi dari barat ke timur yang membiaskan tiupan angin lazim dan arus lautan ke sebelah kanan di Hemisfera Utara dan ke sebelah kiri di Hemisfera Selatan." },
+  { theme: "Sistem Bumi", term: "Ekuinoks (21 Mac & 23 Sept)", def: "Keadaan apabila matahari tegak di atas Garisan Khatulistiwa (0°), menyebabkan seluruh permukaan bumi mengalami tempoh siang dan malam yang sama panjang (12 jam)." },
+  { theme: "Sistem Bumi", term: "Solstis (21 Jun & 22 Dis)", def: "Keadaan apabila matahari tegak di Garisan Sartan (23.5°U pada 21 Jun) atau Garisan Jadi (23.5°S pada 22 Dis), menyebabkan perbezaan ketara panjang siang dan malam antara kedua-dua hemisfera." },
+  { theme: "Sistem Bumi", term: "Tenaga Endogenik vs Eksogenik", def: "Endogenik berpunca dari dalam bumi (pereputan radioaktif/haba mantel — menggerakkan tektonik/vulkanisme). Eksogenik berpunca dari luar bumi iaitu tenaga suria (menggerakkan luluhawa, hakisan, cuaca)." },
+  { theme: "Atmosfera", term: "Albedo", def: "Nisbah atau peratusan bahangan matahari yang dipantulkan semula oleh sesuatu permukaan bumi/awan. Permukaan cerah (salji/awan) beralbedo tinggi; permukaan gelap (tar/hutan/laut) beralbedo rendah." },
+  { theme: "Atmosfera", term: "Angin Monsun Timur Laut (Nov–Mac)", def: "Angin wilayah yang bertiup dari Tekanan Tinggi Siberia (musim sejuk HU) ke Tekanan Rendah Australia (musim panas HS), terbias ke kanan oleh Daya Koriolis dan merentasi Laut China Selatan membawa hujan lebat ke Pantai Timur Malaysia." },
+  { theme: "Atmosfera", term: "Kelembapan Bandingan", def: "Nisbah jumlah wap air sebenar yang terkandung dalam udara berbanding jumlah maksimum wap air yang mampu ditampung pada suhu tertentu, dinyatakan dalam peratus (%). Mencapai 100% pada Takat Embun." },
+  { theme: "Atmosfera", term: "Pulau Haba Bandar (UHI)", def: "Fenomena suhu di kawasan pusat bandar lebih tinggi 2°C–6°C berbanding pinggir/luar bandar akibat bahan binaan konkrit/tar beralbedo rendah, kekurangan tumbuhan, pelepasan haba kenderaan/kilang, dan struktur bangunan rapat." },
+  { theme: "Atmosfera", term: "Fenomena El Niño", def: "Pemanasan luar biasa suhu permukaan Lautan Pasifik Tengah & Timur akibat kelemahan Angin Timuran yang menyebabkan cuaca panas kering, kemarau panjang, dan jerebu di Malaysia/Asia Tenggara." },
+  { theme: "Ekologi", term: "Ekosistem", def: "Satu sistem ekologi dinamik yang melibatkan interaksi saling bergantung antara komponen biotik (pengeluar, pengguna, pengurai) dengan komponen abiotik (cahaya, air, udara, tanih, nutrien) dalam sesuatu habitat." },
+  { theme: "Ekologi", term: "Peraturan 10% (Aliran Tenaga)", def: "Dalam rantai makanan, hanya kira-kira 10% tenaga dipindahkan dari satu aras trofik ke aras trofik berikutnya, manakala ~90% hilang ke persekitaran sebagai haba melalui respirasi, pergerakan, dan perkumuhan." },
+  { theme: "Ekologi", term: "Pemeliharaan Alam Sekitar", def: "Usaha perlindungan dan pengurusan sumber semula jadi secara terancang supaya kekal dalam keadaan asal dan tidak dimusnahkan (pencegahan awal, cth: pewartaan Taman Negara)." },
+  { theme: "Ekologi", term: "Pemuliharaan Alam Sekitar", def: "Usaha membaiki atau membaik pulih sumber alam sekitar yang telah mengalami gangguan atau kerosakan supaya dapat kembali berfungsi (cth: penghutanan semula, penanaman semula bakau, rawatan sungai)." },
+  { theme: "Ekologi", term: "Ekosistem Buatan Manusia", def: "Ekosistem semula jadi yang telah diubah suai atau dibina oleh manusia untuk keperluan sosioekonomi, seperti ekosistem tasik buatan, kawasan pertanian, kawasan penghutanan semula, dan ekosistem bandar." },
+  { theme: "Penduduk", term: "Penduduk Sebagai Sumber Manusia", def: "Penduduk sebagai aset sesebuah negara yang merangkumi aspek kuantiti (saiz, umur, jantina, taburan) dan kualiti (taraf pendidikan, kemahiran, kesihatan, sikap) bagi menggerakkan pembangunan." },
+  { theme: "Penduduk", term: "Pertumbuhan Semula Jadi vs Pertumbuhan Penduduk", def: "Pertumbuhan Semula Jadi = Kelahiran − Kematian. Pertumbuhan Penduduk = (Kelahiran − Kematian) + Migrasi Bersih." },
+  { theme: "Penduduk", term: "Formula Kadar Pertumbuhan Tahunan (r)", def: "r = (1/n) × Log_e (Pn / Po) × 100. (n = bilangan tahun, Pn = penduduk tahun semasa, Po = penduduk tahun asas, Log_e = ln)." },
+  { theme: "Penduduk", term: "Taburan Penduduk", def: "Sebaran atau agihan penduduk di atas sesuatu ruang muka bumi secara tidak sekata, dikelaskan kepada pola Padat, Sederhana, dan Jarang." },
+  { theme: "Penduduk", term: "Konsep Geopolitik (Sukatan Baharu)", def: "Ciri geografi tertentu (kedudukan/lokasi, wilayah, sumber, topografi, iklim, jarak, pergerakan penduduk, saiz/bentuk negeri, demografi) yang memberi kesan dan pengaruh terhadap dasar serta tindakan politik." },
+  { theme: "Penduduk", term: "Tingkah Laku Politik", def: "Pemikiran, respons, dan tindak balas penduduk terhadap pemilihan, pembentukan, dan pelaksanaan sesuatu dasar kerajaan (dipengaruhi umur, pendidikan, media, ekonomi, kepimpinan)." },
+  { theme: "Penduduk", term: "Piramid Penduduk Regresif", def: "Piramid bertapak sempit dan puncak lebar yang menunjukkan kadar kelahiran amat rendah, jangka hayat panjang, serta populasi warga emas (65+) tinggi — ciri negara maju seperti Jepun dan Jerman." },
+  { theme: "Migrasi", term: "Konsep Migrasi", def: "Pergerakan manusia dari satu tempat ke tempat yang lain merentasi ruang dan masa dengan tujuan untuk menetap secara sementara atau kekal di tempat baharu." },
+  { theme: "Migrasi", term: "Migrasi Pinggir Bandar", def: "Merujuk kepada migrasi penduduk dari pusat bandar ke kawasan luar bandar yang sedang mengalami transisi ke arah bandar (suburbanisasi) demi kos perumahan lebih rendah dan persekitaran selesa." },
+  { theme: "Migrasi", term: "Pola Migrasi", def: "Corak pergerakan migran yang dianalisis daripada tiga aspek utama: arah aliran, jumlah/isi padu aliran, dan komposisi aliran (jantina, umur, serta taraf pendidikan)." },
+  { theme: "Migrasi", term: "Migrasi Bersih", def: "Perbezaan antara jumlah migran masuk (imigrasi/migrasi masuk) dengan jumlah migran keluar (emigrasi/migrasi keluar) bagi sesuatu kawasan atau negara dalam tempoh tertentu." }
+];
+
+/* ==================== DATA: KUIZ OBJEKTIF (15 SOALAN) ==================== */
+const QUIZ_DATA = [
+  {
+    q: "1. Mengapakah Sistem Bumi secara keseluruhan dikategorikan sebagai sistem tertutup?",
+    opts: ["Tiada tenaga atau jisim yang boleh masuk dan keluar", "Tenaga suria boleh masuk dan haba boleh keluar, tetapi jisim/bahan kekal berkitar di dalam bumi", "Kedua-dua tenaga dan jisim bebas keluar masuk dari angkasa lepas", "Ia hanya melibatkan interaksi antara litosfera dan biosfera sahaja"],
+    ans: 1, exp: "Sistem Bumi ialah sistem tertutup kerana menerima input tenaga suria dan membebaskan haba ke angkasa, manakala jisim (air, batuan, gas) secara amnya kekal berkitar dalam sistem bumi."
+  },
+  {
+    q: "2. Daya Koriolis yang terhasil akibat putaran bumi dari barat ke timur menyebabkan tiupan angin lazim terbias ke arah...",
+    opts: ["Kiri di Hemisfera Utara dan kanan di Hemisfera Selatan", "Kanan di Hemisfera Utara dan kiri di Hemisfera Selatan", "Utara di kedua-dua hemisfera", "Timur sahaja di garisan Khatulistiwa"],
+    ans: 1, exp: "Menurut Hukum Ferrel, Daya Koriolis membiaskan angin dan arus lautan ke sebelah kanan arah tiupannya di Hemisfera Utara dan ke sebelah kiri di Hemisfera Selatan."
+  },
+  {
+    q: "3. Pada 21 Jun setiap tahun, matahari berada tegak di atas Garisan Sartan (23.5°U). Fenomena ini dikenali sebagai...",
+    opts: ["Ekuinoks Musim Bunga", "Ekuinoks Musim Luruh", "Solstis Musim Panas", "Perihelion"],
+    ans: 2, exp: "21 Jun ialah Solstis Musim Panas (HU mengalami musim panas dan siang lebih panjang; Kutub Utara mengalami 24 jam siang)."
+  },
+  {
+    q: "4. Lapisan atmosfera manakah yang mengandungi Lapisan Ozon (O₃) untuk menyerap sinaran Ultraungu (UV)?",
+    opts: ["Troposfera", "Stratosfera", "Mesosfera", "Termosfera"],
+    ans: 1, exp: "Stratosfera (16–50 km) menempatkan Lapisan Ozon yang menyerap sinaran UV berbahaya sehingga menyebabkan suhu meningkat mengikut ketinggian di lapisan ini."
+  },
+  {
+    q: "5. Bagaimanakah Angin Monsun Timur Laut (November–Mac) terbentuk?",
+    opts: ["Tekanan tinggi di Australia menolak angin ke tekanan rendah Siberia", "Tekanan tinggi di pedalaman Asia/Siberia (musim sejuk) menolak angin ke tekanan rendah Australia (musim panas) dan terbias ke kanan", "Pemanasan pantas Laut China Selatan membentuk tekanan tinggi tempatan", "Bayu laut yang bertiup berterusan pada waktu malam"],
+    ans: 1, exp: "Semasa musim sejuk HU (Nov–Mac), pedalaman Asia (Siberia) bertekanan tinggi manakala Australia bertekanan rendah; angin bertiup keluar, dibiaskan Daya Koriolis menjadi Monsun Timur Laut dan menyerap lembapan di Laut China Selatan."
+  },
+  {
+    q: "6. Antara permukaan berikut, manakah yang mempunyai nilai ALBEDO paling rendah?",
+    opts: ["Salji baharu di kutub", "Awan kumulonimbus tebal", "Jalan bertar dan hutan hujan tropika gelap", "Pasir pantai berwarna putih"],
+    ans: 2, exp: "Permukaan gelap seperti jalan bertar dan kanopi hutan menyerap kebanyakan bahangan suria dan memantulkan sedikit sahaja (albedo rendah ~5–15%)."
+  },
+  {
+    q: "7. Berdasarkan Peraturan 10% aliran tenaga, jika Pengeluar mempunyai 10,000 kJ tenaga, berapakah anggaran tenaga yang diterima oleh Pengguna Sekunder (Aras Trofik 3)?",
+    opts: ["1,000 kJ", "500 kJ", "100 kJ", "10 kJ"],
+    ans: 2, exp: "Pengeluar (10,000 kJ) → Pengguna Primer (10% = 1,000 kJ) → Pengguna Sekunder (10% = 100 kJ). Baki 90% hilang pada setiap aras sebagai haba respirasi/pergerakan."
+  },
+  {
+    q: "8. Mengikut sukatan rasmi STPM 942/1, apakah perbezaan tepat antara PEMELIHARAAN dengan PEMULIHARAAN?",
+    opts: ["Pemeliharaan membaiki kerosakan; Pemuliharaan mencegah kerosakan", "Pemeliharaan melindungi & mengurus sumber asal; Pemuliharaan membaiki/membaik pulih sumber yang telah mengalami gangguan", "Kedua-duanya bermaksud penghutanan semula", "Pemeliharaan hanya untuk ekosistem akuatik sahaja"],
+    ans: 1, exp: "Sukatan rasmi menetapkan: Pemeliharaan = perlindungan & pengurusan sumber semula jadi; Pemuliharaan = membaiki atau membaik pulih sumber yang mengalami gangguan."
+  },
+  {
+    q: "9. Manakah antara berikut BUKAN contoh ekosistem buatan manusia yang dinyatakan dalam sukatan 3.8?",
+    opts: ["Ekosistem tasik buatan", "Ekosistem kawasan pertanian", "Ekosistem hutan hujan tropika primer semula jadi", "Ekosistem bandar & kawasan penghutanan semula"],
+    ans: 2, exp: "Ekosistem buatan manusia ialah ekosistem yang diubah suai/dibina manusia seperti tasik buatan, kawasan pertanian, penghutanan semula, dan bandar."
+  },
+  {
+    q: "10. Aspek KUALITI penduduk sebagai sumber manusia diukur melalui indikator berikut KECUALI...",
+    opts: ["Taraf pendidikan dan kadar celik huruf", "Tahap kemahiran dan inovasi", "Kesihatan fizikal dan mental serta sikap", "Saiz bilangan penduduk dan komposisi jantina"],
+    ans: 3, exp: "Bilangan/saiz, umur, jantina, dan taburan ialah ukuran KUANTITI penduduk; manakala pendidikan, kemahiran, kesihatan, dan sikap ialah ukuran KUALITI."
+  },
+  {
+    q: "11. Apakah formula rasmi yang digunakan dalam sukatan baharu STPM (4.2) untuk menghitung kadar pertumbuhan penduduk tahunan (r)?",
+    opts: ["r = (Pn − Po) / n × 100", "r = (1/n) × Log_e(Pn / Po) × 100", "r = (Kelahiran + Kematian) / Po × 1000", "r = (Pn / Po) × 360°"],
+    ans: 1, exp: "Sukatan 4.2(e) secara khusus menetapkan formula logaritma semula jadi: r = (1/n) Log_e(Pn / Po) × 100."
+  },
+  {
+    q: "12. Ciri geografi seperti lokasi, sumber, topografi, demografi, dan pergerakan penduduk yang mempengaruhi dasar serta tindakan politik merujuk kepada konsep...",
+    opts: ["Demografi bandar", "Geopolitik", "Suburbanisasi", "Kepadatan relatif"],
+    ans: 1, exp: "Ini adalah takrif rasmi konsep Geopolitik di bawah subtopik baharu 4.3.4(h)."
+  },
+  {
+    q: "13. Bentuk piramid penduduk manakah yang mempunyai tapak sempit dan bahagian puncak lebar (menunjukkan populasi warga emas tinggi)?",
+    opts: ["Piramid Progresif", "Piramid Perantaraan", "Piramid Regresif", "Piramid Simetri"],
+    ans: 2, exp: "Piramid Regresif (negara maju seperti Jepun/Jerman) bercirikan tapak sempit (kelahiran sangat rendah) dan puncak lebar (jangka hayat tinggi/penduduk menua)."
+  },
+  {
+    q: "14. Dalam sukatan 5.2, apakah yang dimaksudkan dengan 'migrasi pinggir bandar'?",
+    opts: ["Migrasi antarabangsa merentasi benua", "Migrasi ke kawasan luar bandar yang sedang mengalami transisi ke arah bandar", "Migrasi antara dua kawasan ladang FELDA", "Perjalanan ulang-alik harian tanpa menetap"],
+    ans: 1, exp: "Nota sukatan 5.2(a)(i) menyatakan: Migrasi pinggir bandar merujuk kepada migrasi ke luar bandar (yang sedang mengalami transisi ke arah bandar)."
+  },
+  {
+    q: "15. Manakah antara syarat berikut MESTI dipenuhi untuk melayakkan calon mendapat 1 markah kesimpulan bagi soalan esei STPM 942/1?",
+    opts: ["Menyenaraikan semula semua 6 isi dalam perenggan akhir", "Menulis pendahuluan panjang lebar sebelum isi", "Membincangkan 6 isi (minima 4 betul), tidak mengulang senarai isi, serta menyelitkan nilai murni, pendapat dan cadangan", "Menulis jawapan esei dalam bentuk point form bernombor"],
+    ans: 2, exp: "Berdasarkan nota skema percubaan: 1 markah kesimpulan diberi jika membincangkan 6 isi, sekurang-kurangnya 4 betul (2m setiap isi), tidak menyenaraikan semula isi, dan menyelitkan nilai murni, pendapat serta cadangan."
+  }
+];
+
+/* ==================== DATA: LATIHAN STRUKTUR & ESEI (SKEMA PERCUBAAN) ==================== */
+const SCHEME_QUESTIONS = [
+  {
+    id: "sq1", badge: "Bahagian A • Struktur [4m] (Set Percubaan Perak 2027)",
+    q: "Jelaskan bagaimana proses pembentukan Angin Monsun Timur Laut berlaku. [4 markah]",
+    scheme: `
+      <strong>Pecahan Markah (4 isi/langkah proses × 1m):</strong>
+      <ul class="note-list" style="margin-top:6px;">
+        <li><strong>F1 (Perbezaan Musim &amp; Suhu):</strong> Pada bulan November hingga Mac, Hemisfera Utara (pedalaman Benua Asia/Siberia) mengalami musim sejuk yang menyebabkan suhu sangat rendah, manakala Hemisfera Selatan (Benua Australia) mengalami musim panas dengan suhu tinggi. [1m]</li>
+        <li><strong>F2 (Pembentukan Sel Tekanan Udara):</strong> Suhu sejuk di Siberia membentuk sel <strong>Tekanan Udara Tinggi</strong>, manakala suhu panas di Australia membentuk sel <strong>Tekanan Udara Rendah</strong>. [1m]</li>
+        <li><strong>F3 (Pergerakan &amp; Pembiasan Koriolis):</strong> Udara bergerak keluar dari Tekanan Tinggi Siberia menuju ke Tekanan Rendah Australia dan dibiaskan ke sebelah kanan oleh <strong>Daya Koriolis</strong> di Hemisfera Utara lalu membentuk Angin Monsun Timur Laut. [1m]</li>
+        <li><strong>F4 (Penyerapan Lembapan Laut China Selatan):</strong> Semasa merentasi Laut China Selatan yang luas dan panas, angin ini menyerap banyak wap air lalu menurunkan hujan lebat di Pantai Timur Semenanjung Malaysia, Sabah, dan Sarawak. [1m]</li>
+      </ul>`
+  },
+  {
+    id: "sq2", badge: "Bahagian A • Struktur [4m] (Set Percubaan 2026)",
+    q: "Huraikan DUA kesan putaran bumi di atas paksinya terhadap alam sekitar fizikal. [4 markah]",
+    scheme: `
+      <strong>Pecahan Markah (2 isi × 2m: 1m Fakta + 1m Huraian):</strong>
+      <ul class="note-list" style="margin-top:6px;">
+        <li><strong>Isi 1 — Pembiasan Angin Lazim (Daya Koriolis) [1m]:</strong> Putaran bumi dari barat ke timur menghasilkan Daya Koriolis yang membiaskan tiupan angin lazim dan arus lautan ke sebelah kanan di Hemisfera Utara dan ke sebelah kiri di Hemisfera Selatan. [1m]</li>
+        <li><strong>Isi 2 — Kejadian Pasang Surut Air Laut [1m]:</strong> Tarikan graviti bulan dan matahari bersama daya emparan putaran bumi menyebabkan aras air laut naik (pasang) dan turun (surut) dua kali dalam tempoh 24 jam (termasuk air pasang perbani dan anak). [1m]</li>
+        <li><em>Isi Alternatif diterima:</em> Kejadian siang dan malam (bahagian menghadap matahari siang, membelakangi malam); Perbezaan waktu tempatan (15° longitud = 1 jam).</li>
+      </ul>`
+  },
+  {
+    id: "sq3", badge: "Bahagian A • Struktur [6m] (Set Percubaan SMK Badin)",
+    q: "Jelaskan TIGA kesan fenomena Pulau Haba Bandar / Jerebu terhadap alam sekitar manusia. [6 markah]",
+    scheme: `
+      <strong>Pecahan Markah (3 isi × 2m: 1m Isi + 1m Huraian):</strong>
+      <ul class="note-list" style="margin-top:6px;">
+        <li><strong>Isi 1 — Menjejaskan Kesihatan Penduduk [1m]:</strong> Peningkatan suhu melampau (strok haba, dehidrasi) atau zarah terampai PM2.5 jerebu mencetuskan penyakit asma, batuk, radang paru-paru, dan iritasi mata terutama kepada kanak-kanak serta warga emas. [1m]</li>
+        <li><strong>Isi 2 — Meningkatkan Kos Penggunaan Tenaga / Sara Hidup [1m]:</strong> Cuaca bandar yang panas memaksa penduduk dan pejabat meningkatkan penggunaan penyaman udara serta kipas sekali gus menaikkan bil elektrik bulanan dan perbelanjaan perubatan. [1m]</li>
+        <li><strong>Isi 3 — Mengganggu Aktiviti Ekonomi &amp; Pengangkutan [1m]:</strong> Jerebu menjejaskan jarak penglihatan yang memaksa penangguhan penerbangan/pelayaran, penutupan sekolah, serta mengurangkan kehadiran pelancong dan produktiviti pekerja luar. [1m]</li>
+      </ul>`
+  },
+  {
+    id: "sq4", badge: "Bahagian C • Esei [12m] (Set Percubaan Perak 2027)",
+    q: "Huraikan kesan positif kemasukan migran kepada negara yang dituju. [12 markah]",
+    scheme: `
+      <strong>Format Wajib:</strong> Perenggan (1 isi = 1 perenggan), TIADA pendahuluan, 6 isi × 2 markah = 12 markah (atau 5 isi + 1m kesimpulan jika soalan 13m).
+      <ul class="note-list" style="margin-top:6px;">
+        <li><strong>1. Menampung kekurangan tenaga buruh [1m]:</strong> Mengisi kekosongan sektor 3D (perladangan, pembinaan, pembuatan) supaya operasi ekonomi tidak tergendala (cth: pekerja asing di ladang kelapa sawit Malaysia). [1m]</li>
+        <li><strong>2. Mempercepat pemindahan teknologi dan kepakaran [1m]:</strong> Kemasukan ekspatriat/profesional mahir (kejuruteraan, perubatan, ICT) meningkatkan inovasi dan latihan kemahiran pekerja tempatan. [1m]</li>
+        <li><strong>3. Memperluas saiz pasaran domestik [1m]:</strong> Pertambahan penduduk/pengguna meningkatkan permintaan barangan makanan, pakaian, telekomunikasi, dan pengangkutan lalu merangsang perniagaan tempatan. [1m]</li>
+        <li><strong>4. Mempercepat pembangunan fizikal &amp; infrastruktur [1m]:</strong> Membekalkan tenaga kerja pembinaan untuk menyiapkan lebuh raya, rel bandar, perumahan, dan zon perindustrian mengikut jadual. [1m]</li>
+        <li><strong>5. Meningkatkan hasil pendapatan negara [1m]:</strong> Kerajaan memperoleh kutipan levi pekerja asing, yuran permit kerja, cukai perkhidmatan/jualan, serta peningkatan KDNK. [1m]</li>
+        <li><strong>6. Memperkaya kepelbagaian budaya &amp; jaringan antarabangsa [1m]:</strong> Kemasukan pelancong/migran mempromosikan sektor pelancongan, pendidikan antarabangsa, dan hubungan dagangan dua hala. [1m]</li>
+      </ul>`
+  },
+  {
+    id: "sq5", badge: "Bahagian C • Esei [12m] (Fokus Elemen Baharu Sukatan 4.3.4)",
+    q: "Bincangkan pengaruh aspek geopolitik kependudukan terhadap pembangunan sosioekonomi dan dasar kerajaan di sesebuah negara. [12 markah]",
+    scheme: `
+      <strong>Panduan Skema (6 isi seimbang Kesan Positif &amp; Negatif × 2m):</strong>
+      <ul class="note-list" style="margin-top:6px;">
+        <li><strong>1. [Positif — Dasar Responsif]</strong> Taburan penduduk dan komposisi umur pengundi (cth: Undi18 &amp; pengundi bandar) mendorong kerajaan menggubal dasar perumahan mampu milik, TVET, dan subsidi kos sara hidup yang menepati kehendak rakyat. [2m]</li>
+        <li><strong>2. [Positif — Pengimbangan Pembangunan Wilayah]</strong> Kepentingan geopolitik wilayah (Sabah, Sarawak, Pantai Timur) mempercepat penyaluran peruntukan infrastruktur mega seperti Lebuhraya Pan Borneo dan ECRL untuk merapatkan jurang sosioekonomi. [2m]</li>
+        <li><strong>3. [Positif — Pengurusan Sumber Lebih Telus]</strong> Tekanan masyarakat berpendidikan dan media mendorong rundingan hasil sumber (royalti petroleum, sumber air, hutan) yang lebih adil dan lestari antara negeri dan persekutuan. [2m]</li>
+        <li><strong>4. [Negatif — Dasar Populis Jangka Pendek]</strong> Keutamaan meraih sokongan politik di kawasan padat boleh menyebabkan perbelanjaan subsidi tidak bersasar atau penangguhan reformasi struktur ekonomi. [2m]</li>
+        <li><strong>5. [Negatif — Ketidakseimbangan Agihan Peruntukan]</strong> Perbezaan kecenderungan politik antara wilayah/negeri berisiko melambatkan pelaksanaan projek fizikal atau pelaburan di negeri tertentu. [2m]</li>
+        <li><strong>6. [Negatif — Ketidakstabilan Dasar &amp; Keyakinan Pelabur]</strong> Polarisasi tingkah laku politik bandar–luar bandar yang ketara boleh menggugat kestabilan pentadbiran dan menjejaskan aliran masuk Pelaburan Langsung Asing (FDI). [2m]</li>
+      </ul>`
+  }
+];
+
+/* ==================== STATE & LOCALSTORAGE ==================== */
+const STORE_KEY = "stpm_geo_s1_state_v1";
+let appState = {
+  doneSubtopics: {},
+  knownCards: {},
+  bestQuiz: null,
+  theme: "light"
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) appState = Object.assign(appState, JSON.parse(raw));
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", appState.theme || "light");
+  updateThemeBtn();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(appState)); } catch (e) {}
+  updateProgressUI();
+}
+
+/* ==================== NAVIGATION & THEME ==================== */
+function switchView(viewId) {
+  document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById("view-" + viewId);
+  if (target) target.classList.add("active");
+  document.querySelectorAll(".sidebar-nav .nav-btn[data-view]").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-view") === viewId);
+  });
+  toggleSidebar(false);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function jumpToTheme(themeKey) {
+  switchView("notes");
+  filterTheme(themeKey);
+}
+
+function toggleSidebar(open) {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("backdrop");
+  sb.classList.toggle("open", open);
+  bd.classList.toggle("show", open);
+}
+
+function toggleTheme() {
+  appState.theme = appState.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", appState.theme);
+  updateThemeBtn();
+  saveState();
+}
+
+function updateThemeBtn() {
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) btn.textContent = appState.theme === "dark" ? "☀️ Terang" : "🌙 Gelap";
+}
+
+/* ==================== RENDER NOTES ==================== */
+let currentThemeFilter = "all";
+
+function renderNotes() {
+  const container = document.getElementById("notesContainer");
+  const list = currentThemeFilter === "all"
+    ? NOTES_DATA
+    : NOTES_DATA.filter(n => n.theme === currentThemeFilter);
+
+  container.innerHTML = list.map((item, idx) => {
+    const checked = !!appState.doneSubtopics[item.id];
+    const openCls = idx === 0 ? " open" : "";
+    return `
+      <article class="subtopic-card${openCls}" id="card_${item.id}" data-theme="${item.theme}">
+        <div class="subtopic-head" onclick="toggleSubtopic('${item.id}', event)">
+          <div class="subtopic-title-wrap">
+            <input type="checkbox" class="done-check" ${checked ? "checked" : ""}
+              onclick="event.stopPropagation(); toggleDone('${item.id}', this.checked)"
+              title="Tanda selesai ulangkaji">
+            <span class="subtopic-code">${item.code}</span>
+            <div>
+              <div class="subtopic-title">${item.title}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${item.themeName}</div>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="subtopic-body">
+          <div class="hp-box"><strong>Hasil Pembelajaran:</strong> ${item.hp}</div>
+          ${item.html}
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function toggleSubtopic(id) {
+  const el = document.getElementById("card_" + id);
+  if (el) el.classList.toggle("open");
+}
+
+function toggleAllSubtopics(open) {
+  document.querySelectorAll(".subtopic-card").forEach(c => c.classList.toggle("open", open));
+}
+
+function filterTheme(themeKey) {
+  currentThemeFilter = themeKey;
+  document.querySelectorAll(".theme-pill").forEach(p => {
+    p.classList.toggle("active", p.getAttribute("data-theme-tab") === themeKey);
+  });
+  renderNotes();
+}
+
+function toggleDone(id, isDone) {
+  if (isDone) appState.doneSubtopics[id] = true;
+  else delete appState.doneSubtopics[id];
+  saveState();
+}
+
+function resetProgress() {
+  if (!confirm("Set semula semua rekod kemajuan ulangkaji dan kad imbas?")) return;
+  appState.doneSubtopics = {};
+  appState.knownCards = {};
+  appState.bestQuiz = null;
+  saveState();
+  renderNotes();
+  renderFlashcard();
+}
+
+function updateProgressUI() {
+  const total = NOTES_DATA.length;
+  const done = Object.keys(appState.doneSubtopics).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progressPct").textContent = pct + "%";
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressDetail").textContent = `${done} / ${total} subtopik selesai`;
+
+  const known = Object.keys(appState.knownCards).length;
+  document.getElementById("fcBadge").textContent = `${known}/${FLASHCARDS.length}`;
+  document.getElementById("heroMastered").textContent = `${known} / ${FLASHCARDS.length}`;
+  document.getElementById("heroBestQuiz").textContent = appState.bestQuiz !== null ? `${appState.bestQuiz} / ${QUIZ_DATA.length}` : "-";
+}
+
+/* ==================== GLOBAL LIVE SEARCH ==================== */
+function handleSearch(q) {
+  const clearBtn = document.getElementById("searchClear");
+  const box = document.getElementById("searchResultsBox");
+  const listEl = document.getElementById("searchResultsList");
+  const countEl = document.getElementById("searchCount");
+  const query = q.trim().toLowerCase();
+  clearBtn.style.display = query ? "block" : "none";
+
+  if (query.length < 2) {
+    box.classList.remove("show");
+    return;
+  }
+
+  const hits = [];
+  NOTES_DATA.forEach(n => {
+    const plain = (n.title + " " + n.hp + " " + n.html.replace(/<[^>]+>/g, " ")).toLowerCase();
+    if (plain.includes(query)) {
+      const idx = plain.indexOf(query);
+      const snippet = plain.slice(Math.max(0, idx - 45), idx + 95);
+      hits.push({ type: "Nota " + n.code, title: n.title, snippet, action: () => openNoteHit(n.id) });
+    }
+  });
+  FLASHCARDS.forEach((fc, i) => {
+    if ((fc.term + " " + fc.def).toLowerCase().includes(query)) {
+      hits.push({ type: "Istilah", title: fc.term, snippet: fc.def.slice(0, 120), action: () => openFlashcardHit(fc.term) });
+    }
+  });
+
+  countEl.textContent = `${hits.length} hasil carian ditemui untuk "${q}"`;
+  if (!hits.length) {
+    listEl.innerHTML = `<div style="color:var(--text-muted); font-size:13.5px;">Tiada padanan ditemui. Cuba kata kunci lain (cth: monsun, koriolis, geopolitik, piramid, logaritma).</div>`;
+  } else {
+    window._searchActions = hits.map(h => h.action);
+    listEl.innerHTML = hits.slice(0, 10).map((h, i) => `
+      <div class="search-hit" onclick="window._searchActions[${i}]()">
+        <span class="subtopic-code" style="margin-right:6px;">${h.type}</span>
+        <strong>${h.title}</strong>
+        <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">...${h.snippet}...</div>
+      </div>`).join("");
+  }
+  box.classList.add("show");
+}
+
+function openNoteHit(id) {
+  clearSearch();
+  switchView("notes");
+  filterTheme("all");
+  setTimeout(() => {
+    const card = document.getElementById("card_" + id);
+    if (card) {
+      card.classList.add("open");
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, 60);
+}
+
+function openFlashcardHit(term) {
+  clearSearch();
+  switchView("flashcards");
+  fcFiltered = [...FLASHCARDS];
+  fcIndex = fcFiltered.findIndex(f => f.term === term);
+  if (fcIndex < 0) fcIndex = 0;
+  renderFlashcard();
+}
+
+function clearSearch() {
+  document.getElementById("globalSearch").value = "";
+  document.getElementById("searchClear").style.display = "none";
+  document.getElementById("searchResultsBox").classList.remove("show");
+}
+
+/* ==================== INTERACTIVE SVG LAB (5 DIAGRAMS) ==================== */
+let currentMonsoonMode = "mtl";
+let currentPyramidMode = "progresif";
+
+function selectDiagram(key, btnEl) {
+  if (btnEl) {
+    document.querySelectorAll("#diagramSwitcher .btn").forEach(b => b.classList.remove("btn-primary"));
+    btnEl.classList.add("btn-primary");
+  }
+  if (key === "earth") renderDiagramEarth();
+  else if (key === "monsoon") renderDiagramMonsoon();
+  else if (key === "ecology") renderDiagramEcology();
+  else if (key === "pyramid") renderDiagramPyramid();
+  else if (key === "migration") renderDiagramMigration();
+}
+
+function setSvgInfo(title, bodyHtml) {
+  const el = document.getElementById("svgInfoPanel");
+  if (el) el.innerHTML = `<h3>${title}</h3><div style="font-size:14px;">${bodyHtml}</div>`;
+}
+
+/* Diagram 1: Earth Rotation, Coriolis & Seasons */
+function renderDiagramEarth() {
+  const ws = document.getElementById("diagramWorkspace");
+  ws.innerHTML = `
+    <div class="svg-lab-grid">
+      <div class="svg-stage">
+        <svg viewBox="0 0 600 390" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sunGrad"><stop offset="0%" stop-color="#fef08a"/><stop offset="70%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ea580c"/></radialGradient>
+            <radialGradient id="earthGrad"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></radialGradient>
+            <marker id="arrW" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L8,5 L0,9 Z" fill="#ef4444"/></marker>
+            <marker id="arrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L8,5 L0,9 Z" fill="#0d9488"/></marker>
+          </defs>
+          <rect width="600" height="390" rx="12" fill="#0f172a"/>
+          <!-- Orbit Ellipse -->
+          <ellipse cx="300" cy="195" rx="225" ry="125" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,5"/>
+          <!-- Sun -->
+          <g class="svg-click" onclick="setSvgInfo('Matahari &amp; Tenaga Suria (Eksogenik)','Tenaga suria merupakan sumber tenaga eksogenik utama yang menggerakkan imbangan bahangan, kitaran hidrologi, tiupan angin, dan proses fotosintesis. Orbit elips menyebabkan fenomena <b>Perihelion</b> (3 Jan, paling dekat) dan <b>Afelion</b> (4 Julai, paling jauh).')">
+            <circle cx="300" cy="195" r="38" fill="url(#sunGrad)"/>
+            <text x="300" y="200" text-anchor="middle" fill="#1e293b" font-weight="800" font-size="13">MATAHARI</text>
+          </g>
+          <!-- 21 Mac (Top) -->
+          <g class="svg-click" onclick="setSvgInfo('21 Mac — Ekuinoks Musim Bunga','Matahari tegak di atas <b>Garisan Khatulistiwa (0°)</b>. Seluruh bumi mengalami tempoh siang dan malam yang sama panjang (12 jam). Hemisfera Utara mengalami Musim Bunga manakala Hemisfera Selatan mengalami Musim Luruh.')">
+            <circle cx="300" cy="70" r="24" fill="url(#earthGrad)" stroke="#93c5fd" stroke-width="2"/>
+            <line x1="290" y1="42" x2="310" y2="98" stroke="#facc15" stroke-width="2"/>
+            <text x="300" y="32" text-anchor="middle" fill="#fde047" font-weight="700" font-size="12">21 Mac (Ekuinoks)</text>
+          </g>
+          <!-- 21 Jun (Left) -->
+          <g class="svg-click" onclick="setSvgInfo('21 Jun — Solstis Musim Panas','Matahari tegak di <b>Garisan Sartan (23.5°U)</b>. Hemisfera Utara condong ke arah matahari → mengalami <b>Musim Panas</b> dengan waktu siang lebih panjang (24 jam siang di Kutub Utara). Hemisfera Selatan mengalami Musim Sejuk.')">
+            <circle cx="75" cy="195" r="28" fill="url(#earthGrad)" stroke="#93c5fd" stroke-width="2"/>
+            <line x1="62" y1="162" x2="88" y2="228" stroke="#facc15" stroke-width="2.2"/>
+            <path d="M52,185 Q75,178 96,190" fill="none" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrW)"/>
+            <text x="75" y="246" text-anchor="middle" fill="#f87171" font-weight="700" font-size="12">21 Jun (Solstis)</text>
+            <text x="75" y="261" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Tegak di 23.5°U</text>
+          </g>
+          <!-- 23 Sept (Bottom) -->
+          <g class="svg-click" onclick="setSvgInfo('23 September — Ekuinoks Musim Luruh','Matahari kembali tegak di <b>Garisan Khatulistiwa (0°)</b>. Tempoh siang dan malam sama panjang (12 jam) di seluruh dunia. Hemisfera Utara mengalami Musim Luruh; Hemisfera Selatan mengalami Musim Bunga.')">
+            <circle cx="300" cy="320" r="24" fill="url(#earthGrad)" stroke="#93c5fd" stroke-width="2"/>
+            <line x1="290" y1="292" x2="310" y2="348" stroke="#facc15" stroke-width="2"/>
+            <text x="300" y="366" text-anchor="middle" fill="#fde047" font-weight="700" font-size="12">23 Sept (Ekuinoks)</text>
+          </g>
+          <!-- 22 Dis (Right) -->
+          <g class="svg-click" onclick="setSvgInfo('22 Disember — Solstis Musim Sejuk','Matahari tegak di <b>Garisan Jadi (23.5°S)</b>. Hemisfera Selatan condong menghadap matahari → Musim Panas di HS (siang panjang) dan <b>Musim Sejuk di HU</b> (siang pendek, 24 jam malam di Kutub Utara).')">
+            <circle cx="525" cy="195" r="28" fill="url(#earthGrad)" stroke="#93c5fd" stroke-width="2"/>
+            <line x1="512" y1="162" x2="538" y2="228" stroke="#facc15" stroke-width="2.2"/>
+            <path d="M504,205 Q525,212 548,200" fill="none" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#arrB)"/>
+            <text x="525" y="246" text-anchor="middle" fill="#38bdf8" font-weight="700" font-size="12">22 Dis (Solstis)</text>
+            <text x="525" y="261" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Tegak di 23.5°S</text>
+          </g>
+          <!-- Coriolis Inset Box -->
+          <g class="svg-click" onclick="setSvgInfo('Daya Koriolis &amp; Putaran Bumi (24 Jam)','Putaran bumi dari <b>barat ke timur</b> di atas paksi condong 23.5° menghasilkan:<br>1. <b>Daya Koriolis:</b> Membiaskan angin &amp; arus lautan ke <b>KANAN di Hemisfera Utara</b> dan ke <b>KIRI di Hemisfera Selatan</b>.<br>2. <b>Siang &amp; Malam</b> serta perbezaan waktu (15° = 1 jam).<br>3. <b>Pasang Surut Air Laut</b> bersama tarikan graviti bulan/matahari.')">
+            <rect x="14" y="14" width="170" height="82" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="99" y="34" text-anchor="middle" fill="#38bdf8" font-weight="800" font-size="11.5">PUTARAN &amp; KORIOLIS</text>
+            <text x="99" y="53" text-anchor="middle" fill="#f87171" font-size="11">HU: Terbias ke KANAN ↱</text>
+            <text x="99" y="70" text-anchor="middle" fill="#2dd4bf" font-size="11">HS: Terbias ke KIRI ↰</text>
+            <text x="99" y="86" text-anchor="middle" fill="#94a3b8" font-size="10">(Klik untuk skema)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="svg-info-panel" id="svgInfoPanel">
+        <h3>Sistem Bumi: Klik Elemen Rajah</h3>
+        <p style="font-size:14px;">Klik mana-mana kedudukan <b>Ekuinoks</b>, <b>Solstis</b>, <b>Matahari</b>, atau kotak <b>Daya Koriolis</b> pada rajah di sebelah untuk memaparkan nota kata kunci peperiksaan.</p>
+      </div>
+    </div>`;
+}
+
+/* Diagram 2: Monsoon Interactive */
+function renderDiagramMonsoon() {
+  const isMTL = currentMonsoonMode === "mtl";
+  const ws = document.getElementById("diagramWorkspace");
+  ws.innerHTML = `
+    <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-sm ${isMTL ? 'btn-primary' : ''}" onclick="currentMonsoonMode='mtl'; renderDiagramMonsoon();">🌧️ Monsun Timur Laut (Nov–Mac)</button>
+      <button class="btn btn-sm ${!isMTL ? 'btn-primary' : ''}" onclick="currentMonsoonMode='mbd'; renderDiagramMonsoon();">☀️ Monsun Barat Daya (Mei–Sept)</button>
+    </div>
+    <div class="svg-lab-grid">
+      <div class="svg-stage">
+        <svg viewBox="0 0 600 390" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="mArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill="${isMTL ? '#0284c7' : '#ea580c'}"/>
+            </marker>
+          </defs>
+          <rect width="600" height="390" rx="12" fill="#e0f2fe"/>
+          <!-- Equator -->
+          <line x1="0" y1="215" x2="600" y2="215" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="535" y="210" fill="#475569" font-size="11" font-weight="700">Khatulistiwa 0°</text>
+          <!-- Asia Continent -->
+          <g class="svg-click" onclick="setSvgInfo('Pedalaman Benua Asia (Siberia)','${isMTL ? 'Pada Nov–Mac (Musim Sejuk HU), daratan luas Asia menyejuk dengan cepat dan membentuk sel <b>Tekanan Udara Tinggi (H)</b> yang mendorong udara keluar ke arah selatan.' : 'Pada Mei–Sept (Musim Panas HU), daratan Asia menjadi sangat panas dan membentuk sel <b>Tekanan Udara Rendah (L)</b> yang menarik tiupan angin dari Hemisfera Selatan.'}')">
+            <path d="M40,20 L540,20 L510,120 L370,130 L260,115 L110,135 L40,100 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+            <text x="290" y="65" text-anchor="middle" fill="#1e293b" font-weight="800" font-size="16">BENUA ASIA (SIBERIA / ASIA TENGAH)</text>
+            <circle cx="290" cy="96" r="22" fill="${isMTL ? '#2563eb' : '#dc2626'}"/>
+            <text x="290" y="102" text-anchor="middle" fill="#fff" font-weight="800" font-size="17">${isMTL ? 'H' : 'L'}</text>
+            <text x="365" y="100" fill="${isMTL ? '#1d4ed8' : '#b91c1c'}" font-weight="700" font-size="12">${isMTL ? 'Tekanan Tinggi (Sejuk)' : 'Tekanan Rendah (Panas)'}</text>
+          </g>
+          <!-- Malaysia & LCS -->
+          <g class="svg-click" onclick="setSvgInfo('Malaysia &amp; Laut China Selatan','${isMTL ? 'Angin Monsun Timur Laut merentasi <b>Laut China Selatan</b> yang luas lalu menyerap lembapan tinggi. Impak: <b>Hujan lebat &amp; banjir monsun</b> di Pantai Timur Semenanjung (Kelantan, Terengganu, Pahang), Sabah &amp; Sarawak; kegiatan perikanan pantai timur tergendala.' : 'Angin Monsun Barat Daya dihalang oleh <b>Banjaran Barisan (Sumatera)</b> dan <b>Banjaran Titiwangsa</b>, menyebabkan kebanyakan kawasan Malaysia mengalami cuaca lebih kering dan risiko jerebu.'}')">
+            <rect x="200" y="162" width="60" height="46" rx="10" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <text x="230" y="190" text-anchor="middle" fill="#fff" font-weight="800" font-size="11">S. M\'SIA</text>
+            <rect x="330" y="170" width="95" height="38" rx="10" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <text x="377" y="193" text-anchor="middle" fill="#fff" font-weight="800" font-size="11">SABAH/S\'WAK</text>
+            <text x="295" y="155" text-anchor="middle" fill="#0369a1" font-weight="700" font-size="11">Laut China Selatan</text>
+          </g>
+          <!-- Australia -->
+          <g class="svg-click" onclick="setSvgInfo('Benua Australia (Hemisfera Selatan)','${isMTL ? 'Pada Nov–Mac, Australia mengalami musim panas lalu membentuk <b>Tekanan Udara Rendah (L)</b> yang menarik aliran angin dari Hemisfera Utara.' : 'Pada Mei–Sept, Australia mengalami musim sejuk dan membentuk sel <b>Tekanan Udara Tinggi (H)</b> yang menjadi punca tiupan Angin Monsun Barat Daya.'}')">
+            <path d="M260,295 L490,290 L520,365 L280,372 L245,335 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+            <text x="385" y="325" text-anchor="middle" fill="#7c2d12" font-weight="800" font-size="15">BENUA AUSTRALIA</text>
+            <circle cx="385" cy="350" r="19" fill="${isMTL ? '#dc2626' : '#2563eb'}"/>
+            <text x="385" y="356" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">${isMTL ? 'L' : 'H'}</text>
+          </g>
+          <!-- Wind Arrows -->
+          ${isMTL ? `
+            <g class="svg-click" onclick="setSvgInfo('Arah &amp; Pembiasan Monsun Timur Laut','Angin bergerak dari H (Asia) ke L (Australia). Di Hemisfera Utara, <b>Daya Koriolis membiaskan angin ke kanan</b> sehingga bertiup dari arah Timur Laut ke Barat Daya merentasi Laut China Selatan.')">
+              <path d="M360,122 Q325,155 268,180" fill="none" stroke="#0284c7" stroke-width="5" marker-end="url(#mArr)"/>
+              <path d="M445,125 Q415,152 385,172" fill="none" stroke="#0284c7" stroke-width="5" marker-end="url(#mArr)"/>
+              <path d="M270,210 Q290,255 345,288" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="6,4" marker-end="url(#mArr)"/>
+              <rect x="20" y="255" width="215" height="62" rx="10" fill="#0369a1"/>
+              <text x="127" y="278" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">ANGIN MONSUN TIMUR LAUT</text>
+              <text x="127" y="297" text-anchor="middle" fill="#e0f2fe" font-size="11">Hujan lebat Pantai Timur (Nov–Mac)</text>
+            </g>
+          ` : `
+            <g class="svg-click" onclick="setSvgInfo('Arah &amp; Pembiasan Monsun Barat Daya','Angin bertiup keluar dari H (Australia) ke arah Khatulistiwa sebagai Angin Tenggara. Sebaik melintasi Khatulistiwa ke Hemisfera Utara, <b>Daya Koriolis membiaskannya ke kanan</b> menjadi <b>Monsun Barat Daya</b> menuju ke L (Asia).')">
+              <path d="M320,295 Q255,255 215,220" fill="none" stroke="#ea580c" stroke-width="5" marker-end="url(#mArr)"/>
+              <path d="M205,212 Q245,170 295,125" fill="none" stroke="#ea580c" stroke-width="5" marker-end="url(#mArr)"/>
+              <path d="M310,220 Q355,170 405,128" fill="none" stroke="#ea580c" stroke-width="4.5" marker-end="url(#mArr)"/>
+              <rect x="20" y="255" width="215" height="62" rx="10" fill="#c2410c"/>
+              <text x="127" y="278" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">ANGIN MONSUN BARAT DAYA</text>
+              <text x="127" y="297" text-anchor="middle" fill="#ffedd5" font-size="11">Cuaca lebih kering (Mei–Sept)</text>
+            </g>
+          `}
+        </svg>
+      </div>
+      <div class="svg-info-panel" id="svgInfoPanel">
+        <h3>${isMTL ? 'Angin Monsun Timur Laut (Nov–Mac)' : 'Angin Monsun Barat Daya (Mei–Sept)'}</h3>
+        <p style="font-size:14px;">${isMTL
+          ? 'Klik <b>Benua Asia (H)</b>, <b>Malaysia/LCS</b>, <b>Australia (L)</b>, atau <b>anak panah angin</b> untuk menyemak langkah proses penuh mengikut skema soalan percubaan Negeri Perak 2027.'
+          : 'Klik mana-mana kawasan tekanan atau anak panah untuk melihat bagaimana angin dari Australia terbias menjadi Monsun Barat Daya selepas merentasi Khatulistiwa.'}</p>
+      </div>
+    </div>`;
+}
+
+/* Diagram 3: Ecological Energy Pyramid */
+function renderDiagramEcology() {
+  const ws = document.getElementById("diagramWorkspace");
+  ws.innerHTML = `
+    <div class="svg-lab-grid">
+      <div class="svg-stage">
+        <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="380" rx="12" fill="#f8fafc"/>
+          <!-- Tier 4 -->
+          <g class="svg-click" onclick="setSvgInfo('Aras Trofik 4: Pengguna Tertier (10 kJ)','Karnivor/Omnivor puncak (cth: helang, harimau, buaya). Menerima jumlah tenaga paling sedikit (~0.1% daripada tenaga asal pengeluar), justeru bilangan individunya paling sedikit dalam ekosistem.')">
+            <polygon points="260,30 340,30 375,100 225,100" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+            <text x="300" y="65" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">PENGGUNA TERTIER</text>
+            <text x="300" y="83" text-anchor="middle" fill="#fee2e2" font-weight="700" font-size="12">10 kJ (0.1%)</text>
+          </g>
+          <!-- Tier 3 -->
+          <g class="svg-click" onclick="setSvgInfo('Aras Trofik 3: Pengguna Sekunder (100 kJ)','Karnivor kecil (cth: ular, katak, burung pemangsa kecil, ikan pemangsa). Memakan pengguna primer dan hanya menerima ~10% tenaga daripada aras trofik 2.')">
+            <polygon points="220,108 380,108 425,180 175,180" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+            <text x="300" y="143" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">PENGGUNA SEKUNDER</text>
+            <text x="300" y="162" text-anchor="middle" fill="#ffedd5" font-weight="700" font-size="12.5">100 kJ (1%)</text>
+          </g>
+          <!-- Tier 2 -->
+          <g class="svg-click" onclick="setSvgInfo('Aras Trofik 2: Pengguna Primer (1,000 kJ)','Organisma <b>Herbivor</b> (cth: belalang, rusa, ulat, zooplankton) yang memakan pengeluar secara langsung. Menerima 10% tenaga daripada pengeluar; 90% hilang melalui respirasi &amp; haba.')">
+            <polygon points="170,188 430,188 480,260 120,260" fill="#eab308" stroke="#854d0e" stroke-width="2"/>
+            <text x="300" y="222" text-anchor="middle" fill="#1e293b" font-weight="800" font-size="13.5">PENGGUNA PRIMER (HERBIVOR)</text>
+            <text x="300" y="242" text-anchor="middle" fill="#422006" font-weight="700" font-size="12.5">1,000 kJ (10%)</text>
+          </g>
+          <!-- Tier 1 -->
+          <g class="svg-click" onclick="setSvgInfo('Aras Trofik 1: Pengeluar / Autotrof (10,000 kJ)','Tumbuhan hijau &amp; fitoplankton yang menukarkan <b>tenaga suria</b> kepada tenaga kimia (glukosa) melalui proses <b>fotosintesis</b>. Membentuk tapak terbesar piramid tenaga dan biojisim.')">
+            <polygon points="115,268 485,268 540,348 60,348" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <text x="300" y="305" text-anchor="middle" fill="#fff" font-weight="800" font-size="14.5">PENGELUAR (TUMBUHAN / FITOPLANKTON)</text>
+            <text x="300" y="328" text-anchor="middle" fill="#dcfce7" font-weight="700" font-size="13">10,000 kJ (100%)</text>
+          </g>
+          <!-- Heat Loss & Decomposers -->
+          <g class="svg-click" onclick="setSvgInfo('Kehilangan Tenaga 90% (Hukum 10%)','Pada setiap perpindahan aras trofik, ~<b>90% tenaga hilang</b> ke persekitaran sebagai <b>haba respirasi</b>, pergerakan, perkumuhan, dan bahagian organisma tidak tercerna. Ini menyebabkan aliran tenaga bersifat <b>sehala</b> dan tidak berkitar.')">
+            <rect x="445" y="40" width="140" height="72" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="515" y="65" text-anchor="middle" fill="#991b1b" font-weight="800" font-size="11.5">🔥 HILANG ~90%</text>
+            <text x="515" y="83" text-anchor="middle" fill="#7f1d1d" font-size="10.5">Haba Respirasi &amp;</text>
+            <text x="515" y="98" text-anchor="middle" fill="#7f1d1d" font-size="10.5">Perkumuhan</text>
+          </g>
+          <g class="svg-click" onclick="setSvgInfo('Pengurai (Bakteria &amp; Kulat)','Menguraikan organisma mati daripada SEMUA aras trofik untuk mengembalikan <b>nutrien mineral</b> (karbon, nitrogen, fosforus) ke dalam tanih bagi kegunaan semula Pengeluar (Kitaran Biogeokimia).')">
+            <rect x="15" y="40" width="145" height="72" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="87" y="65" text-anchor="middle" fill="#3730a3" font-weight="800" font-size="11.5">🍄 PENGURAI</text>
+            <text x="87" y="83" text-anchor="middle" fill="#312e81" font-size="10.5">Bakteria &amp; Kulat</text>
+            <text x="87" y="98" text-anchor="middle" fill="#312e81" font-size="10.5">(Kitar Nutrien)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="svg-info-panel" id="svgInfoPanel">
+        <h3>Piramid Tenaga &amp; Hukum 10%</h3>
+        <p style="font-size:14px;">Klik mana-mana aras trofik, kotak <b>Pengurai</b>, atau <b>Kehilangan Tenaga 90%</b> untuk memahami aliran tenaga sehala dalam Sistem Ekologi (Subtopik 3.2).</p>
+      </div>
+    </div>`;
+}
+
+/* Diagram 4: Population Pyramids (3 Types) */
+const PYRAMID_PROFILES = {
+  progresif: {
+    name: "Piramid Progresif (Negara Mundur — cth: Niger, Somalia)",
+    bars: [95, 84, 72, 60, 48, 36, 25, 14, 6],
+    summary: "<b>Ciri Utama:</b> Tapak sangat lebar (kadar kelahiran tinggi), sisi cekung, dan puncak tirus (kadar kematian tinggi &amp; jangka hayat rendah).<br><b>Implikasi:</b> Beban tanggungan golongan muda (0–14 thn) sangat tinggi; tekanan terhadap keperluan sekolah, makanan, dan pekerjaan masa depan."
+  },
+  perantaraan: {
+    name: "Piramid Perantaraan / Stabil (Negara Membangun — cth: Malaysia)",
+    bars: [54, 58, 66, 76, 80, 72, 55, 36, 20],
+    summary: "<b>Ciri Utama:</b> Tapak mula mengecil (kadar kesuburan menurun di bawah 2.1), bahagian tengah kembung (tenaga kerja dewasa 15–64 thn besar — dividen demografi), puncak semakin melebar.<br><b>Implikasi:</b> Tenaga kerja produktif tinggi, namun negara sedang bergerak pantas ke arah status <b>Negara Menua (Ageing Nation)</b> menjelang 2030–2040."
+  },
+  regresif: {
+    name: "Piramid Regresif / Menua (Negara Maju — cth: Jepun, Jerman)",
+    bars: [30, 34, 42, 52, 64, 72, 74, 62, 46],
+    summary: "<b>Ciri Utama:</b> Tapak amat sempit (kadar kelahiran sangat rendah) dan bahagian atas/puncak lebar (jangka hayat tinggi, ramai warga emas 65+ tahun).<br><b>Implikasi:</b> Kekurangan tenaga buruh tempatan, kos pencen &amp; penjagaan kesihatan warga emas melambung, perlu automasi/AI dan migrasi tenaga mahir."
+  }
+};
+
+function renderDiagramPyramid() {
+  const prof = PYRAMID_PROFILES[currentPyramidMode];
+  const labels = ["0–9", "10–19", "20–29", "30–39", "40–49", "50–59", "60–69", "70–79", "80+"];
+  let barsSvg = "";
+  prof.bars.forEach((val, idx) => {
+    const y = 315 - idx * 33;
+    const w = val * 2.1;
+    const grp = idx <= 1 ? "Muda (0–19 thn): Golongan tanggungan tidak produktif; memerlukan pelaburan pendidikan &amp; kesihatan kanak-kanak."
+      : idx <= 5 ? "Dewasa (20–59 thn): Kumpulan tenaga kerja produktif utama yang menjana ekonomi, cukai, dan menyara tanggungan."
+      : "Tua (60+ thn): Kumpulan warga emas/pesara; peratusan tinggi menunjukkan negara menua &amp; jangka hayat tinggi.";
+    const colM = idx <= 1 ? "#3b82f6" : idx <= 5 ? "#0f62fe" : "#1d4ed8";
+    const colF = idx <= 1 ? "#f472b6" : idx <= 5 ? "#ec4899" : "#be185d";
+    barsSvg += `
+      <g class="svg-click" onclick="setSvgInfo('Kumpulan Umur ${labels[idx]} Tahun (${prof.name.split('(')[0].trim()})','${grp}')">
+        <rect x="${268 - w}" y="${y}" width="${w}" height="24" rx="4" fill="${colM}"/>
+        <rect x="332" y="${y}" width="${w * 0.98}" height="24" rx="4" fill="${colF}"/>
+        <text x="300" y="${y + 16}" text-anchor="middle" fill="#334155" font-weight="700" font-size="11">${labels[idx]}</text>
+      </g>`;
+  });
+
+  const ws = document.getElementById("diagramWorkspace");
+  ws.innerHTML = `
+    <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-sm ${currentPyramidMode==='progresif'?'btn-primary':''}" onclick="currentPyramidMode='progresif'; renderDiagramPyramid();">1. Progresif (Mundur)</button>
+      <button class="btn btn-sm ${currentPyramidMode==='perantaraan'?'btn-primary':''}" onclick="currentPyramidMode='perantaraan'; renderDiagramPyramid();">2. Perantaraan (Malaysia)</button>
+      <button class="btn btn-sm ${currentPyramidMode==='regresif'?'btn-primary':''}" onclick="currentPyramidMode='regresif'; renderDiagramPyramid();">3. Regresif (Maju/Menua)</button>
+    </div>
+    <div class="svg-lab-grid">
+      <div class="svg-stage">
+        <svg viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="375" rx="12" fill="#f8fafc"/>
+          <text x="300" y="24" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13.5">${prof.name}</text>
+          <text x="155" y="45" text-anchor="middle" fill="#1d4ed8" font-weight="800" font-size="12">◀ LELAKI</text>
+          <text x="445" y="45" text-anchor="middle" fill="#be185d" font-weight="800" font-size="12">PEREMPUAN ▶</text>
+          ${barsSvg}
+          <text x="300" y="362" text-anchor="middle" fill="#64748b" font-size="11">Klik mana-mana bar kumpulan umur untuk tafsiran demografi</text>
+        </svg>
+      </div>
+      <div class="svg-info-panel" id="svgInfoPanel">
+        <h3>${prof.name}</h3>
+        <div style="font-size:14px;">${prof.summary}</div>
+      </div>
+    </div>`;
+}
+
+/* Diagram 5: Migration Flow Map */
+function renderDiagramMigration() {
+  const ws = document.getElementById("diagramWorkspace");
+  ws.innerHTML = `
+    <div class="svg-lab-grid">
+      <div class="svg-stage">
+        <svg viewBox="0 0 600 385" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="migBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#0f62fe"/></marker>
+            <marker id="migTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/></marker>
+            <marker id="migWarn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/></marker>
+            <marker id="migPurp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#7c3aed"/></marker>
+          </defs>
+          <rect width="600" height="385" rx="12" fill="#f1f5f9"/>
+          <!-- Zones -->
+          <rect x="28" y="35" width="150" height="72" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+          <text x="103" y="65" text-anchor="middle" fill="#1e293b" font-weight="800" font-size="12">LUAR BANDAR</text>
+          <text x="103" y="84" text-anchor="middle" fill="#475569" font-size="10.5">(Pantai Timur / Pedalaman)</text>
+
+          <rect x="235" y="135" width="160" height="82" rx="14" fill="#dbeafe" stroke="#0f62fe" stroke-width="2.5"/>
+          <text x="315" y="168" text-anchor="middle" fill="#1e3a8a" font-weight="800" font-size="13">BANDAR RAYA UTAMA</text>
+          <text x="315" y="187" text-anchor="middle" fill="#1d4ed8" font-size="10.5">(Lembah Klang / P. Pinang / JB)</text>
+
+          <rect x="440" y="35" width="138" height="72" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+          <text x="509" y="63" text-anchor="middle" fill="#115e59" font-weight="800" font-size="12">PINGGIR BANDAR</text>
+          <text x="509" y="81" text-anchor="middle" fill="#0f766e" font-size="10.5">(Kajang / Nilai / Rawang)</text>
+
+          <rect x="28" y="275" width="160" height="72" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="108" y="304" text-anchor="middle" fill="#92400e" font-weight="800" font-size="12">TANAH RANCANGAN</text>
+          <text x="108" y="322" text-anchor="middle" fill="#b45309" font-size="10.5">(FELDA / Wilayah Desa)</text>
+
+          <rect x="415" y="275" width="163" height="72" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="496" y="304" text-anchor="middle" fill="#5b21b6" font-weight="800" font-size="12">LUAR NEGARA</text>
+          <text x="496" y="322" text-anchor="middle" fill="#6d28d9" font-size="10.5">(ASEAN / Asia Selatan / SG)</text>
+
+          <!-- Flow 1: Rural to Urban (Thick) -->
+          <g class="svg-click" onclick="setSvgInfo('1. Migrasi Luar Bandar ke Bandar (Aliran Besar)','<b>Arah:</b> Dari desa Pantai Timur/Utara/pedalaman ke Lembah Klang, Pulau Pinang &amp; JB.<br><b>Komposisi:</b> Belia umur 18–35 thn &amp; graduan.<br><b>Faktor:</b> Tarikan kerja industri/perkhidmatan, gaji lebih tinggi, &amp; kemudahan IPT.')">
+            <path d="M168,107 Q200,145 234,162" fill="none" stroke="#0f62fe" stroke-width="9" marker-end="url(#migBlue)"/>
+            <text x="165" y="150" fill="#0f62fe" font-weight="800" font-size="11">LB → Bandar</text>
+          </g>
+          <!-- Flow 2: Suburbanization -->
+          <g class="svg-click" onclick="setSvgInfo('2. Migrasi Bandar ke Pinggir Bandar (Suburbanisasi)','<b>Takrif Sukatan:</b> Migrasi dari pusat bandar ke luar bandar yang <b>sedang mengalami transisi ke arah bandar</b> (cth: KL → Kajang/Bangi/Rawang/Nilai).<br><b>Faktor:</b> Harga hartanah pusat bandar terlalu tinggi, kesesakan, dan akses lebuh raya/komuter yang baik.')">
+            <path d="M395,152 Q435,128 465,108" fill="none" stroke="#0d9488" stroke-width="7" marker-end="url(#migTeal)"/>
+            <text x="462" y="148" fill="#0d9488" font-weight="800" font-size="11">Suburbanisasi</text>
+          </g>
+          <!-- Flow 3: Rural to Rural -->
+          <g class="svg-click" onclick="setSvgInfo('3. Migrasi Luar Bandar ke Luar Bandar','<b>Arah:</b> Dari kampung tradisional ke kawasan tanah rancangan pertanian (FELDA, KETENGAH, KESEDAR) atau desa lain.<br><b>Faktor:</b> Dasar pembukaan tanah kerajaan untuk membasmi kemiskinan dan perkahwinan.')">
+            <path d="M98,108 L98,270" fill="none" stroke="#d97706" stroke-width="4.5" marker-end="url(#migWarn)"/>
+            <text x="40" y="195" fill="#b45309" font-weight="800" font-size="11">LB → LB</text>
+          </g>
+          <!-- Flow 4: International -->
+          <g class="svg-click" onclick="setSvgInfo('4. Migrasi Antarabangsa (Imigrasi &amp; Emigrasi)','<b>Imigrasi Masuk:</b> Pekerja asing (Indonesia, Bangladesh, Nepal, Filipina) menampung sektor 3D &amp; ekspatriat mahir ke bandar raya Malaysia.<br><b>Emigrasi Keluar:</b> Rakyat Malaysia bekerja di Singapura/Australia (isu <i>brain drain</i> &amp; tukaran mata wang tinggi).')">
+            <path d="M430,275 Q395,242 365,219" fill="none" stroke="#7c3aed" stroke-width="7.5" marker-end="url(#migPurp)"/>
+            <path d="M342,218 Q372,255 412,288" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-dasharray="5,3" marker-end="url(#migPurp)"/>
+            <text x="428" y="242" fill="#6d28d9" font-weight="800" font-size="11">Antarabangsa</text>
+          </g>
+        </svg>
+      </div>
+      <div class="svg-info-panel" id="svgInfoPanel">
+        <h3>Peta Aliran Migrasi (Ketebalan = Jumlah Aliran)</h3>
+        <p style="font-size:14px;">Klik mana-mana anak panah berwarna pada rajah untuk melihat <b>arah aliran, jumlah, komposisi aliran, serta faktor tolakan &amp; tarikan</b> mengikut subtopik 5.2 &amp; 5.5.</p>
+      </div>
+    </div>`;
+}
+
+/* ==================== FLASHCARDS ==================== */
+let fcFiltered = [...FLASHCARDS];
+let fcIndex = 0;
+
+function filterFlashcards(theme, btn) {
+  document.querySelectorAll("#fcFilterBtns .btn").forEach(b => b.classList.remove("btn-primary"));
+  if (btn) btn.classList.add("btn-primary");
+  fcFiltered = theme === "all" ? [...FLASHCARDS] : FLASHCARDS.filter(f => f.theme === theme);
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const cardEl = document.getElementById("flashcardEl");
+  cardEl.classList.remove("flipped");
+  const item = fcFiltered[fcIndex];
+  if (!item) return;
+  const known = !!appState.knownCards[item.term];
+  document.getElementById("fcThemeTag").textContent = item.theme + (known ? " • ✓ Dihafal" : "");
+  document.getElementById("fcThemeTagBack").textContent = "Definisi • " + item.theme;
+  document.getElementById("fcTerm").textContent = item.term;
+  document.getElementById("fcDef").textContent = item.def;
+  document.getElementById("fcCounter").textContent = `${fcIndex + 1} / ${fcFiltered.length}`;
+  document.getElementById("btnMarkKnown").textContent = known ? "✕ Batal Tanda Hafal" : "✓ Tanda Sudah Hafal";
+  document.getElementById("fcStatusHint").textContent = known ? "Status: Anda sudah menguasai istilah ini!" : "Klik 'Tanda Sudah Hafal' jika anda yakin dengan definisi ini.";
+}
+
+function flipCard() { document.getElementById("flashcardEl").classList.toggle("flipped"); }
+function nextCard() { fcIndex = (fcIndex + 1) % fcFiltered.length; renderFlashcard(); }
+function prevCard() { fcIndex = (fcIndex - 1 + fcFiltered.length) % fcFiltered.length; renderFlashcard(); }
+function shuffleCards() {
+  for (let i = fcFiltered.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcFiltered[i], fcFiltered[j]] = [fcFiltered[j], fcFiltered[i]];
+  }
+  fcIndex = 0;
+  renderFlashcard();
+}
+function toggleCardKnown() {
+  const item = fcFiltered[fcIndex];
+  if (!item) return;
+  if (appState.knownCards[item.term]) delete appState.knownCards[item.term];
+  else appState.knownCards[item.term] = true;
+  saveState();
+  renderFlashcard();
+}
+
+/* ==================== EXAM ANATOMY TOGGLE ==================== */
+function toggleAnatomyHL() {
+  const box = document.getElementById("anatomyBox");
+  const btn = document.getElementById("btnToggleHL");
+  box.classList.toggle("hl-off");
+  btn.textContent = box.classList.contains("hl-off") ? "Nyalakan Sorotan Warna" : "Matikan Sorotan Warna";
+}
+
+/* ==================== QUIZ & SCHEME PRACTICE ==================== */
+let qIdx = 0;
+let qScore = 0;
+let qAnswered = false;
+
+function switchPracticeTab(tab) {
+  document.getElementById("practiceMcq").style.display = tab === "mcq" ? "block" : "none";
+  document.getElementById("practiceScheme").style.display = tab === "scheme" ? "block" : "none";
+  document.getElementById("tabQuizBtn").classList.toggle("btn-primary", tab === "mcq");
+  document.getElementById("tabSchemeBtn").classList.toggle("btn-primary", tab === "scheme");
+}
+
+function renderQuizQuestion() {
+  const area = document.getElementById("quizCardArea");
+  if (qIdx >= QUIZ_DATA.length) {
+    if (appState.bestQuiz === null || qScore > appState.bestQuiz) {
+      appState.bestQuiz = qScore;
+      saveState();
+    }
+    const pct = Math.round((qScore / QUIZ_DATA.length) * 100);
+    area.innerHTML = `
+      <div class="callout callout-tip" style="text-align:center; padding:24px;">
+        <h3 style="font-size:22px; margin-bottom:8px;">Tahniah! Kuiz Tamat</h3>
+        <p style="font-size:17px; font-weight:800;">Skor Anda: ${qScore} / ${QUIZ_DATA.length} (${pct}%)</p>
+        <p style="margin:8px 0 16px; color:var(--text-muted);">${pct >= 80 ? 'Cemerlang! Penguasaan konsep STPM anda sangat mantap.' : 'Usaha yang baik! Ulangkaji semula nota dan cuba lagi untuk skor 80% ke atas.'}</p>
+        <button class="btn btn-primary" onclick="restartQuiz()">🔄 Cuba Kuiz Semula</button>
+      </div>`;
+    return;
+  }
+  qAnswered = false;
+  const item = QUIZ_DATA[qIdx];
+  document.getElementById("quizProgressText").textContent = `Soalan ${qIdx + 1} / ${QUIZ_DATA.length}`;
+  document.getElementById("quizScoreText").textContent = `Skor: ${qScore}`;
+  area.innerHTML = `
+    <div style="font-weight:700; font-size:16px; margin-bottom:14px;">${item.q}</div>
+    <div id="quizOpts">
+      ${item.opts.map((o, i) => `<button class="quiz-option" onclick="answerQuiz(${i}, this)">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}
+    </div>
+    <div id="quizFeedback" style="margin-top:12px;"></div>`;
+}
+
+function answerQuiz(chosen, btn) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const item = QUIZ_DATA[qIdx];
+  const allBtns = document.querySelectorAll("#quizOpts .quiz-option");
+  allBtns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.ans) b.classList.add("correct");
+  });
+  const isRight = chosen === item.ans;
+  if (isRight) qScore++;
+  else btn.classList.add("wrong");
+  document.getElementById("quizScoreText").textContent = `Skor: ${qScore}`;
+  document.getElementById("quizFeedback").innerHTML = `
+    <div class="callout ${isRight ? 'callout-tip' : 'callout-danger'}">
+      <strong>${isRight ? '✓ Tepat!' : '✕ Kurang Tepat.'}</strong> ${item.exp}
+    </div>
+    <button class="btn btn-primary" onclick="qIdx++; renderQuizQuestion();">${qIdx + 1 < QUIZ_DATA.length ? 'Soalan Seterusnya ➡️' : 'Lihat Keputusan Akhir'}</button>`;
+}
+
+function restartQuiz() { qIdx = 0; qScore = 0; renderQuizQuestion(); }
+
+function renderSchemePractice() {
+  const c = document.getElementById("schemeQuestionsContainer");
+  c.innerHTML = SCHEME_QUESTIONS.map(sq => `
+    <div class="card" style="background:var(--surface-alt);">
+      <span class="subtopic-code" style="margin-bottom:8px; display:inline-block;">${sq.badge}</span>
+      <div style="font-weight:700; font-size:15.5px; margin-bottom:6px;">${sq.q}</div>
+      <textarea class="practice-textarea" placeholder="Taip rangka isi &amp; huraian anda di sini sebelum menyemak skema pemarkahan..."></textarea>
+      <button class="btn btn-primary btn-sm" onclick="toggleScheme('${sq.id}', this)">👁️ Dedah Skema MPM</button>
+      <div class="scheme-box" id="sch_${sq.id}">${sq.scheme}</div>
+    </div>`).join("");
+}
+
+function toggleScheme(id, btn) {
+  const box = document.getElementById("sch_" + id);
+  box.classList.toggle("show");
+  btn.textContent = box.classList.contains("show") ? "🙈 Sembunyikan Skema" : "👁️ Dedah Skema MPM";
+}
+
+/* ==================== GEOGRAPHY SKILLS CALCULATORS ==================== */
+function calcGrowthLog() {
+  const po = parseFloat(document.getElementById("c1_po").value);
+  const pn = parseFloat(document.getElementById("c1_pn").value);
+  const n = parseFloat(document.getElementById("c1_n").value);
+  if (!(po > 0 && pn > 0 && n > 0)) {
+    document.getElementById("c1_out").innerHTML = "Sila masukkan nilai positif yang sah bagi Po, Pn, dan n.";
+    return;
+  }
+  const ratio = pn / po;
+  const lnVal = Math.log(ratio);
+  const r = (1 / n) * lnVal * 100;
+  document.getElementById("c1_out").innerHTML = `
+    <strong>Keputusan: r = ${r.toFixed(2)}% setahun</strong>
+    <div class="calc-steps">Langkah Kerja:
+1. r = (1 / ${n}) × ln(${pn.toLocaleString()} / ${po.toLocaleString()}) × 100
+2. Pn / Po = ${ratio.toFixed(6)}
+3. ln(${ratio.toFixed(6)}) = ${lnVal.toFixed(6)}
+4. r = ${(1/n).toFixed(4)} × ${lnVal.toFixed(6)} × 100
+5. r = ${r.toFixed(2)}% setahun</div>`;
+}
+
+function calcNaturalGrowth() {
+  const b = parseFloat(document.getElementById("c2_b").value) || 0;
+  const d = parseFloat(document.getElementById("c2_d").value) || 0;
+  const im = parseFloat(document.getElementById("c2_im").value) || 0;
+  const em = parseFloat(document.getElementById("c2_em").value) || 0;
+  const pop = parseFloat(document.getElementById("c2_pop").value);
+  if (!(pop > 0)) return;
+  const psj = b - d;
+  const mb = im - em;
+  const pp = psj + mb;
+  const kkk = (b / pop) * 1000;
+  const kktk = (d / pop) * 1000;
+  const kpsjPct = (psj / pop) * 100;
+  const kppPct = (pp / pop) * 100;
+  document.getElementById("c2_out").innerHTML = `
+    <strong>Pertumbuhan Semula Jadi: ${psj.toLocaleString()} orang (${kpsjPct.toFixed(2)}%)</strong><br>
+    <strong>Pertumbuhan Penduduk Bersih: ${pp.toLocaleString()} orang (${kppPct.toFixed(2)}%)</strong>
+    <div class="calc-steps">• Kadar Kelahiran Kasar (KKK) = (${b.toLocaleString()} / ${pop.toLocaleString()}) × 1,000 = ${kkk.toFixed(2)} per 1,000
+• Kadar Kematian Kasar (KKtK) = (${d.toLocaleString()} / ${pop.toLocaleString()}) × 1,000 = ${kktk.toFixed(2)} per 1,000
+• Migrasi Bersih = ${im.toLocaleString()} − ${em.toLocaleString()} = ${mb.toLocaleString()} orang
+• Pertumbuhan Penduduk = ${psj.toLocaleString()} + (${mb.toLocaleString()}) = ${pp.toLocaleString()} orang</div>`;
+}
+
+function calcDensity() {
+  const name = document.getElementById("c3_name").value || "Kawasan";
+  const pop = parseFloat(document.getElementById("c3_pop").value);
+  const area = parseFloat(document.getElementById("c3_area").value);
+  if (!(pop >= 0 && area > 0)) return;
+  const dens = pop / area;
+  const cat = dens > 200 ? "PADAT (> 200 orang/km²) — Lorekan Gelap"
+    : dens >= 50 ? "SEDERHANA (50–200 orang/km²) — Lorekan Sederhana"
+    : "JARANG (< 50 orang/km²) — Lorekan Cerah";
+  document.getElementById("c3_out").innerHTML = `
+    <strong>Kepadatan ${name}: ${dens.toFixed(1)} orang/km²</strong><br>
+    Pola Taburan: <strong>${cat}</strong>
+    <div class="calc-steps">Kepadatan = ${pop.toLocaleString()} orang / ${area.toLocaleString()} km² = ${dens.toFixed(2)} orang/km²</div>`;
+}
+
+function calcDependency() {
+  const y = parseFloat(document.getElementById("c4_y").value) || 0;
+  const a = parseFloat(document.getElementById("c4_a").value);
+  const o = parseFloat(document.getElementById("c4_o").value) || 0;
+  if (!(a > 0)) return;
+  const tot = y + a + o;
+  const ntTotal = ((y + o) / a) * 100;
+  const ntY = (y / a) * 100;
+  const ntO = (o / a) * 100;
+  const pctO = (o / tot) * 100;
+  const ageingStatus = pctO >= 14 ? "Negara Tua (Aged Nation ≥ 14%)" : pctO >= 7 ? "Negara Menua (Ageing Nation ≥ 7%)" : "Populasi Muda (< 7% warga emas)";
+  document.getElementById("c4_out").innerHTML = `
+    <strong>Nisbah Tanggungan Keseluruhan: ${ntTotal.toFixed(1)}</strong> (setiap 100 dewasa menanggung ${ntTotal.toFixed(1)} tanggungan)<br>
+    Status Penuaan (65+ = ${pctO.toFixed(1)}%): <strong>${ageingStatus}</strong>
+    <div class="calc-steps">• Tanggungan Muda = (${y.toLocaleString()} / ${a.toLocaleString()}) × 100 = ${ntY.toFixed(1)}
+• Tanggungan Tua = (${o.toLocaleString()} / ${a.toLocaleString()}) × 100 = ${ntO.toFixed(1)}
+• Komposisi: Muda ${(y/tot*100).toFixed(1)}% | Dewasa ${(a/tot*100).toFixed(1)}% | Tua ${pctO.toFixed(1)}%</div>`;
+}
+
+/* ==================== INIT ==================== */
+window.addEventListener("DOMContentLoaded", () => {
+  loadState();
+  renderNotes();
+  renderDiagramEarth();
+  renderFlashcard();
+  renderQuizQuestion();
+  renderSchemePractice();
+  calcGrowthLog();
+  updateProgressUI();
+});
+</script>
+</body>
+</html>
